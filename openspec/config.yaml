@@ -1,0 +1,38 @@
+schema: spec-driven
+
+context: |
+  Proyecto Zoo-Logic IA: app de gestión de zoológico.
+  Stack: ASP.NET Core 10 (minimal APIs) + EF Core/Npgsql + PostgreSQL 17,
+  frontend Angular 21 + Tailwind 4. Despliegue en Render con Docker.
+  Escribe todos los artefactos (proposal, design, specs, tasks) en español.
+  Restricciones del proyecto:
+  - Los animales se pueden crear y modificar, NUNCA borrar: no puede existir ningún endpoint DELETE de animales.
+  - Nunca leer, mostrar ni escribir el contenido de .env ni claves o contraseñas.
+  - Solo modelos gratuitos. git push siempre requiere confirmación del usuario.
+  - Una rama por funcionalidad (feat/...), salida de la rama v2.
+  - El contrato de dominio está en la skill zoo-dominio.
+  Reparto de agentes: arquitecto (explore y propose), backend y frontend (apply),
+  datos (consulta, no edita), seguridad y revisor (auditan, no editan; revisor archiva).
+
+rules:
+  proposal:
+    - Indicar qué queda fuera del alcance.
+    - Máximo 300 palabras.
+  design:
+    - Indicar qué agente implementa cada parte (backend, frontend).
+    - Indicar el impacto en seguridad.
+  tasks:
+    - Prefijar cada tarea con el agente responsable: [backend], [frontend] o [seguridad].
+    - Tareas de máximo 2 horas.
+    - Última tarea siempre: revisión por el revisor.
+
+operations:
+  apply:
+    guidance:
+      - Cada agente implementa solo las tareas con su prefijo.
+      - Marcar cada tarea como completada al terminar.
+      - Trabajar solo en la rama de la funcionalidad, nunca en main.
+  archive:
+    guidance:
+      - El revisor verifica el código y la seguridad antes de archivar.
+      - Resumir el resultado del archivado y actualizar AGENTS.md si cambia algo.

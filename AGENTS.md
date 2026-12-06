@@ -1,33 +1,76 @@
 # Zoo-Logic IA
 
-Plataforma web de gestion de zoologicos. Modulos de esta version: **animales, veterinaria y alimentacion**. Las alertas de salud y las dietas son datos del propio sistema: la web no llama a ningun modelo de IA. No construyas motores de generacion ni asistentes conversacionales.
+## 1. Descripcion y objetivos
 
-## Estructura (monorepo, un solo despliegue)
+Plataforma web de gestion de zoologicos. Modulos: **animales, veterinaria y alimentacion**, con una zona publica informativa y una zona del personal.
+
+Objetivos de la version 2 (desarrollo multiagente con OpenSpec):
+- Gestion completa de animales desde la web: crear y modificar, **nunca borrar**.
+- Interfaz mas interactiva y colorida.
+- Acceso del personal veterinario mediante usuario y contrasena (login simple con JWT).
+- IA simulada de alertas y dietas, basada en reglas locales (ver seccion 6).
+
+## 2. Arquitectura y tecnologias
+
+Monorepo con un solo despliegue: la API sirve el frontend compilado desde `wwwroot`.
+
+- Backend: ASP.NET Core 10 (minimal APIs) + EF Core + Npgsql.
+- Base de datos: PostgreSQL 17 (Docker en local, puerto 5433).
+- Frontend: Angular 21 + Tailwind CSS 4.
+- Despliegue: Docker multietapa en Render (`Dockerfile`, `render.yaml`). URL: https://zoo-logic-api.onrender.com
+- Agentes: OpenCode. Especificaciones: OpenSpec (`openspec/`).
+
+## 3. Estructura de directorios
 
 ```
-backend/src/ZooLogic.Api/   ASP.NET Core Web API (.NET 10) + EF Core + PostgreSQL
-frontend/                   Angular + Tailwind CSS
-docker-compose.yml          PostgreSQL local de desarrollo (puerto 5433)
+backend/src/ZooLogic.Api/   API: Program.cs, Endpoints/, Services/, Contracts/ (DTOs), Data/ (DbContext y migraciones), Models/, Middleware/, Validation/
+frontend/                   Angular + Tailwind
+.opencode/agents/           Agentes: orquestador, arquitecto, backend, frontend, datos, seguridad, revisor
+.opencode/skills/           Skills propias (zoo-*), externas y de OpenSpec (openspec-*)
+openspec/                   specs/ (especificaciones vigentes), changes/ (cambios activos y archive/), config.yaml
+docs/capturas/              Capturas de funcionamiento, una subcarpeta por agente
+docker-compose.yml          PostgreSQL local de desarrollo
 ```
 
-La API sirve el frontend compilado desde `wwwroot`: una sola URL y un solo servicio. El `Dockerfile` y el `render.yaml` se crean al desplegar.
+## 4. Normas de programacion
 
-## Reglas
+- Idioma: interfaz, comentarios y commits en espanol. Nombres de dominio en espanol sin tildes (`Animal`, `Especie`, `PesoKg`).
+- DTOs como `public sealed record` en `Contracts/`. Validacion con atributos y `AddValidation()`; errores como ProblemDetails.
+- Cambios de esquema siempre en migraciones de EF Core.
+- Antes de usar una API de Angular, .NET o EF Core, consulta Context7.
+- Para inspeccionar la base de datos usa el MCP `postgres` (solo lectura).
+- La API expone `GET /health` y lee el puerto de `PORT`.
+- Cada cambio termina con compilacion correcta (`dotnet build`, `npm run build`).
+- Git: una rama por funcionalidad (`feat/...`) salida de `v2` y fusionada en `v2`. Commits en espanol. `git push` siempre requiere confirmacion del usuario.
 
-- Idioma: interfaz, comentarios y mensajes de commit en espanol. Codigo con nombres de dominio en espanol sin tildes (`Animal`, `Especie`, `PesoKg`).
-- Nunca leas, escribas ni muestres secretos (`.env`, claves API, contrasenas). Usa solo `.env.example`.
-- La cadena de conexion de desarrollo llega por la variable de entorno `ConnectionStrings__Default`; nunca la escribas en `appsettings*.json`.
-- Antes de usar una API de Angular, .NET o EF Core, consulta Context7 para no usar APIs obsoletas.
-- Para inspeccionar la base de datos usa el MCP `postgres` (solo lectura). Los cambios de esquema van siempre en migraciones de EF Core.
-- La API debe exponer `GET /health` y leer el puerto de la variable `PORT`.
-- Cada cambio relevante termina con compilacion correcta (`dotnet build`, `npm run build`).
+## 5. Criterios de diseno y seguridad
 
-## Skills
+Seguridad:
+- Nunca leas, escribas ni muestres secretos (`.env`, claves API, contrasenas, clave de firma JWT). Usa solo `.env.example`.
+- La cadena de conexion llega por `ConnectionStrings__Default`; nunca en `appsettings*.json`.
+- **No puede existir ningun endpoint DELETE de animales.**
+- Las rutas de escritura exigen JWT valido; la zona publica sigue abierta.
+- Contrasenas siempre con hash, nunca en texto plano. Solo modelos de IA gratuitos.
 
-Propias del proyecto: `zoo-dominio`, `zoo-orquestador-modelos`, `zoo-despliegue`. Externas oficiales: `angular-developer` (Angular), `dotnet-webapi` y `optimizing-ef-core-queries` (.NET) y `frontend-design` (interfaz). Si una externa no esta instalada, trabaja con Context7 y las skills propias.
+Diseno:
+- Interfaz en espanol, colorida e interactiva, con Tailwind. Misma identidad visual en toda la app.
+- Accesible: contraste suficiente y formularios con etiquetas y mensajes de error claros.
 
-## Reparto de trabajo entre modelos
+## 6. Instrucciones generales para agentes
 
-Carga la skill `zoo-orquestador-modelos` antes de tareas grandes. Resumen: `datos` investiga, `backend` programa la API, `frontend` programa Angular, `revisor` revisa. Cada subagente recibe un encargo autocontenido y devuelve un informe corto.
+Flujo obligatorio para toda funcionalidad nueva, con OpenSpec: **explorar, proponer, implementar, verificar, archivar** (skills `openspec-explore`, `openspec-propose`, `openspec-apply-change`, `openspec-archive-change`). Nadie programa sin una propuesta y unas tareas en `openspec/changes/`.
 
-Providers: los principales son Google Gemini y OpenCode (solo modelos gratuitos). Groq es el respaldo y se usa de forma manual: si un modelo falla por limite de uso o indisponibilidad, cambia al siguiente modelo gratuito con `/models` o cambia la linea `model:` del agente. Nunca uses modelos de pago.
+Reparto de agentes:
+- `orquestador` (primario): recibe el encargo, reparte y resume. No programa.
+- `arquitecto`: explora y redacta proposal, design y tasks.
+- `backend` y `frontend`: implementan solo las tareas que llevan su prefijo.
+- `datos`: consulta documentacion y base de datos. No edita.
+- `seguridad` y `revisor`: auditan. No editan. El revisor archiva el cambio.
+
+Cada subagente recibe un encargo autocontenido y devuelve un informe corto. Si hay un cambio de OpenSpec activo, es la fuente de verdad: si el codigo la contradice, se actualiza la especificacion primero.
+
+IA simulada: solo se construye dentro del cambio `ia-simulada` (rama `feat/ia-simulada`). Son reglas locales que marcan `Origen = "IA simulada"`; la web no llama a ningun modelo externo ni hay asistentes conversacionales.
+
+Skills propias: `zoo-dominio`, `zoo-orquestador-modelos`, `zoo-despliegue`. Externas: `angular-developer`, `dotnet-webapi`, `optimizing-ef-core-queries`, `frontend-design`. Si una no esta disponible, usa Context7.
+
+Modelos: DeepSeek y Big Pickle para programar; Gemini Flash para revisar. Si un modelo falla por limite de uso, cambia al siguiente gratuito con `/models`. Groq es respaldo manual.
