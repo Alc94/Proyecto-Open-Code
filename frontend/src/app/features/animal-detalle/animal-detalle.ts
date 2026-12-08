@@ -1,8 +1,9 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { httpResource } from '@angular/common/http';
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ZooApi } from '../../core/api/zoo-api';
+import { aviso } from '../../core/aviso';
 import { esNoEncontrado, etiqueta, inicial, textoError } from '../../core/formato';
 import {
   AnimalDetalle as FichaAnimal,
@@ -25,6 +26,17 @@ export class AnimalDetalle {
 
   /** Identificador que llega por la ruta /animales/:id. */
   readonly id = input.required<string>();
+
+  /** Aviso de éxito pendiente; se consume una sola vez al abrir la ficha. */
+  protected readonly mensajeExito = signal<string | null>(null);
+
+  constructor() {
+    this.mensajeExito.set(aviso.consumir());
+  }
+
+  protected cerrarAviso(): void {
+    this.mensajeExito.set(null);
+  }
 
   protected readonly animalId = computed(() => {
     const numero = Number(this.id());

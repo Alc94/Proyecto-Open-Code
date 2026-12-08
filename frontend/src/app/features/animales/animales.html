@@ -7,11 +7,17 @@
         Busca por nombre y filtra por estado. Cada ficha reúne sus datos, su historial clínico y su alimentación.
       </p>
     </div>
-    @if (animales.hasValue()) {
-      <span class="rounded-full bg-bosque-100 px-3 py-1 text-xs font-medium text-bosque-700">
-        {{ animales.value()!.total }} animales
-      </span>
-    }
+    <div class="flex flex-wrap items-center gap-3">
+      @if (animales.hasValue()) {
+        <span class="rounded-full bg-bosque-100 px-3 py-1 text-xs font-medium text-bosque-700">
+          {{ animales.value()!.total }} animales
+        </span>
+      }
+      <a routerLink="/animales/nuevo" class="boton-primario">
+        <app-icono nombre="mas" clase="size-4" />
+        Nuevo animal
+      </a>
+    </div>
   </header>
 
   <section class="mt-6 rounded-lg border border-bosque-200 bg-arena-50 p-3" aria-label="Filtros de animales">

@@ -7,6 +7,24 @@
     Volver a animales
   </a>
 
+  @if (mensajeExito(); as mensaje) {
+    <div
+      role="status"
+      class="mt-4 flex items-start gap-3 rounded-lg border border-bosque-300 bg-bosque-50 p-4"
+    >
+      <app-icono nombre="comprobado" clase="mt-0.5 size-5 text-bosque-600" />
+      <p class="min-w-0 flex-1 text-sm font-medium leading-relaxed text-bosque-900">{{ mensaje }}</p>
+      <button
+        type="button"
+        class="inline-flex size-7 shrink-0 items-center justify-center rounded-full text-bosque-700 transition-colors hover:bg-bosque-100"
+        aria-label="Cerrar aviso de éxito"
+        (click)="cerrarAviso()"
+      >
+        <app-icono nombre="cerrar" clase="size-4" />
+      </button>
+    </div>
+  }
+
   @if (detalle.isLoading()) {
     <div class="mt-5 space-y-5" role="status" aria-label="Cargando ficha del animal">
       <app-esqueleto clase="h-8 w-48" />
@@ -91,11 +109,15 @@
         </dl>
 
         <div class="mt-6 flex flex-wrap gap-3">
+          <a [routerLink]="['/animales', animal.id, 'editar']" class="boton-primario">
+            <app-icono nombre="editar" clase="size-4" />
+            Editar
+          </a>
           @if (animal.dietaValidadaId) {
             <a
               [routerLink]="['/alimentacion']"
               [queryParams]="{ dieta: animal.dietaValidadaId }"
-              class="boton-primario"
+              class="boton-secundario"
             >
               <app-icono nombre="alimentacion" clase="size-4" />
               Ver dieta validada

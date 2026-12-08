@@ -278,15 +278,21 @@ internal sealed class AnimalService(ZooDbContext db) : IAnimalService
         ValidarFechaNacimiento(request.FechaNacimiento);
         await ValidarEspecieAsync(request.EspecieId, cancellationToken);
 
+        var estado = string.IsNullOrWhiteSpace(request.Estado) ? "Activo" : request.Estado;
+
+        // En el alta no puede haber tratamientos: se aplica la misma regla que en la edición.
+        ValidarEnTratamiento(estado, tieneTratamientoActivo: false);
+
         var animal = new Animal
         {
             Nombre = request.Nombre.Trim(),
             EspecieId = request.EspecieId,
             Sexo = request.Sexo,
-            FechaNacimiento = request.FechaNacimiento,
+            // Npgsql solo admite offset 0 en columnas timestamp with time zone.
+            FechaNacimiento = request.FechaNacimiento.ToUniversalTime(),
             PesoKg = request.PesoKg,
             Recinto = request.Recinto.Trim(),
-            Estado = string.IsNullOrWhiteSpace(request.Estado) ? "Activo" : request.Estado,
+            Estado = estado,
             FotoUrl = string.IsNullOrWhiteSpace(request.FotoUrl) ? null : request.FotoUrl.Trim()
         };
 
@@ -311,9 +317,9 @@ internal sealed class AnimalService(ZooDbContext db) : IAnimalService
         }
 
         ValidarFechaNacimiento(request.FechaNacimiento);
-        await ValidarEspecieAsync(request.EspecieId, cancellationToken);
 
-        if (request.Estado == "Activo")
+        // La especie no se puede cambiar en la edición: se conserva la del animal.
+        if (request.Estado is "Activo" or "EnTratamiento")
         {
             var tieneTratamientoActivo = await db.Tratamientos
                 .AnyAsync(
@@ -322,17 +328,19 @@ internal sealed class AnimalService(ZooDbContext db) : IAnimalService
                         tratamiento.FechaFin == null,
                     cancellationToken);
 
-            if (tieneTratamientoActivo)
+            if (request.Estado == "Activo" && tieneTratamientoActivo)
             {
                 throw new ReglaNegocioException(
                     "No se puede poner al animal en estado Activo mientras tenga un tratamiento activo.");
             }
+
+            ValidarEnTratamiento(request.Estado, tieneTratamientoActivo);
         }
 
         animal.Nombre = request.Nombre.Trim();
-        animal.EspecieId = request.EspecieId;
         animal.Sexo = request.Sexo;
-        animal.FechaNacimiento = request.FechaNacimiento;
+        // Npgsql solo admite offset 0 en columnas timestamp with time zone.
+        animal.FechaNacimiento = request.FechaNacimiento.ToUniversalTime();
         animal.PesoKg = request.PesoKg;
         animal.Recinto = request.Recinto.Trim();
         animal.Estado = request.Estado;
@@ -353,9 +361,21 @@ internal sealed class AnimalService(ZooDbContext db) : IAnimalService
         }
     }
 
+    private static void ValidarEnTratamiento(string estado, bool tieneTratamientoActivo)
+    {
+        if (estado == "EnTratamiento" && !tieneTratamientoActivo)
+        {
+            throw new ReglaNegocioException(
+                "No se puede poner al animal en estado EnTratamiento si no tiene un tratamiento activo; " +
+                "ese estado lo asigna veterinaria al abrir un tratamiento.");
+        }
+    }
+
     private static void ValidarFechaNacimiento(DateTimeOffset fechaNacimiento)
     {
-        if (fechaNacimiento > DateTimeOffset.UtcNow)
+        // Se comparan días, no instantes: un animal nacido hoy es válido
+        // aunque se dé de alta antes del mediodía local.
+        if (fechaNacimiento.UtcDateTime.Date > DateTime.UtcNow.Date)
         {
             throw new ValidacionException(
                 nameof(CrearAnimalRequest.FechaNacimiento),

@@ -137,8 +137,9 @@ public static class AnimalesEndpoints
             .WithName("ActualizarAnimal")
             .WithSummary("Actualiza un animal")
             .WithDescription(
-                "Actualiza todos los datos editables del animal. Rechaza con 409 pasar a Activo " +
-                "si el animal tiene un tratamiento activo. Responde 404 si el animal no existe.")
+                "Actualiza todos los datos editables del animal; la especie se conserva. Rechaza con 409 pasar a Activo " +
+                "si el animal tiene un tratamiento activo y pasar a EnTratamiento si no lo tiene. " +
+                "Responde 404 si el animal no existe.")
             .Produces<AnimalDetalleResponse>(StatusCodes.Status200OK)
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status404NotFound)

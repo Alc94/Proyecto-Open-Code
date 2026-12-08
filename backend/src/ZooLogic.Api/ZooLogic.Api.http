@@ -1,7 +1,167 @@
 @ZooLogic.Api_HostAddress = http://localhost:5142
+# Id del animal de prueba desechable devuelto por el POST de alta.
+# No lo cambies por un animal real: los PUT modifican todos sus datos.
+@AnimalId = 0
 
 ### Estado de la API y de la base de datos
 GET {{ZooLogic.Api_HostAddress}}/health
 Accept: application/json
 
-###
+### Catálogo de especies (para elegir EspecieId en el alta)
+GET {{ZooLogic.Api_HostAddress}}/api/especies
+Accept: application/json
+
+### Lista paginada de animales reales (solo lectura)
+GET {{ZooLogic.Api_HostAddress}}/api/animales?pagina=1&tamano=10
+Accept: application/json
+
+### Ficha de un animal real, por ejemplo Simba (solo lectura; no hay PUT aquí)
+GET {{ZooLogic.Api_HostAddress}}/api/animales/1
+Accept: application/json
+
+### Alta válida: 201 Created con cabecera Location
+# Las fechas se envían en UTC (sufijo Z) porque PostgreSQL solo admite offset 0.
+# Se compara por días: una fecha de HOY a cualquier hora es válida aunque se
+# dé de alta por la mañana; la de mañana devuelve 400.
+# Copia el id de la cabecera Location en @AnimalId antes de ejecutar los PUT.
+POST {{ZooLogic.Api_HostAddress}}/api/animales
+Content-Type: application/json
+
+{
+  "nombre": "Prueba Integracion",
+  "especieId": 8,
+  "sexo": "Macho",
+  "fechaNacimiento": "2015-06-01T10:00:00Z",
+  "pesoKg": 1.5,
+  "recinto": "Tanque 9",
+  "fotoUrl": null
+}
+
+### Alta sin estado: 201 y el animal queda en Activo
+POST {{ZooLogic.Api_HostAddress}}/api/animales
+Content-Type: application/json
+
+{
+  "nombre": "Prueba Sin Estado",
+  "especieId": 8,
+  "sexo": "Hembra",
+  "fechaNacimiento": "2018-02-14T12:00:00Z",
+  "pesoKg": 2.25,
+  "recinto": "Tanque 11",
+  "fotoUrl": null
+}
+
+### Alta con estado EnTratamiento: 409
+# Un animal nace en Activo (o el estado que se indique) salvo EnTratamiento:
+# ese estado lo asigna veterinaria al abrir un tratamiento, y en el alta nunca
+# lo hay. Respuesta ProblemDetails con status 409.
+POST {{ZooLogic.Api_HostAddress}}/api/animales
+Content-Type: application/json
+
+{
+  "nombre": "Prueba EnTratamiento",
+  "especieId": 8,
+  "sexo": "Macho",
+  "fechaNacimiento": "2019-03-03T12:00:00Z",
+  "pesoKg": 1.1,
+  "recinto": "Tanque 12",
+  "estado": "EnTratamiento",
+  "fotoUrl": null
+}
+
+### Alta inválida: 400 con ValidationProblemDetails y errores por propiedad
+POST {{ZooLogic.Api_HostAddress}}/api/animales
+Content-Type: application/json
+
+{
+  "nombre": "",
+  "especieId": 0,
+  "sexo": "",
+  "fechaNacimiento": "2015-06-01T10:00:00Z",
+  "pesoKg": 0,
+  "recinto": "",
+  "estado": "Inventado",
+  "fotoUrl": "no-es-url"
+}
+
+### Ficha del animal de prueba (ajusta @AnimalId al id creado)
+GET {{ZooLogic.Api_HostAddress}}/api/animales/{{AnimalId}}
+Accept: application/json
+
+### Edición válida sin EspecieId: 200 y la especie se conserva
+PUT {{ZooLogic.Api_HostAddress}}/api/animales/{{AnimalId}}
+Content-Type: application/json
+
+{
+  "nombre": "Prueba Integracion Editada",
+  "sexo": "Macho",
+  "fechaNacimiento": "2015-06-01T10:00:00Z",
+  "pesoKg": 1.75,
+  "recinto": "Tanque 10",
+  "estado": "Activo",
+  "fotoUrl": null
+}
+
+### Conflicto: 409 al pedir EnTratamiento sin tratamiento activo
+# Mismo mensaje que en el alta: ese estado lo asigna veterinaria.
+PUT {{ZooLogic.Api_HostAddress}}/api/animales/{{AnimalId}}
+Content-Type: application/json
+
+{
+  "nombre": "Prueba Integracion Editada",
+  "sexo": "Macho",
+  "fechaNacimiento": "2015-06-01T10:00:00Z",
+  "pesoKg": 1.75,
+  "recinto": "Tanque 10",
+  "estado": "EnTratamiento",
+  "fotoUrl": null
+}
+
+### Conflicto: 409 al pedir Activo con un tratamiento activo
+# Para probarlo, abre antes un tratamiento sobre el animal de prueba por SQL
+# (consulta + tratamiento con FechaFin NULL), no sobre un animal real:
+#   INSERT INTO "Consultas" ("AnimalId","Fecha","Veterinario","Motivo","Diagnostico")
+#   VALUES ({{AnimalId}}, now(), 'Vet Prueba', 'Control', 'Sano') RETURNING "Id";
+#   INSERT INTO "Tratamientos" ("ConsultaId","Medicamento","Dosis","FechaInicio")
+#   VALUES (<idConsulta>, 'Prueba', '1', now());
+# Con ese tratamiento activo, este PUT responde 409.
+PUT {{ZooLogic.Api_HostAddress}}/api/animales/{{AnimalId}}
+Content-Type: application/json
+
+{
+  "nombre": "Prueba Integracion Editada",
+  "sexo": "Macho",
+  "fechaNacimiento": "2015-06-01T10:00:00Z",
+  "pesoKg": 1.75,
+  "recinto": "Tanque 10",
+  "estado": "Activo",
+  "fotoUrl": null
+}
+
+### Con el mismo tratamiento activo, 200 al pedir EnTratamiento
+PUT {{ZooLogic.Api_HostAddress}}/api/animales/{{AnimalId}}
+Content-Type: application/json
+
+{
+  "nombre": "Prueba Integracion Editada",
+  "sexo": "Macho",
+  "fechaNacimiento": "2015-06-01T10:00:00Z",
+  "pesoKg": 1.75,
+  "recinto": "Tanque 10",
+  "estado": "EnTratamiento",
+  "fotoUrl": null
+}
+
+### Animal inexistente: 404
+PUT {{ZooLogic.Api_HostAddress}}/api/animales/9999
+Content-Type: application/json
+
+{
+  "nombre": "Nadie",
+  "sexo": "Macho",
+  "fechaNacimiento": "2015-06-01T10:00:00Z",
+  "pesoKg": 1,
+  "recinto": "X",
+  "estado": "Activo",
+  "fotoUrl": null
+}
