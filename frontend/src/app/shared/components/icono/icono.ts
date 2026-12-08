@@ -17,6 +17,7 @@ export type IconoNombre =
   | 'tratamiento'
   | 'mas'
   | 'menos'
+  | 'editar'
   | 'reloj'
   | 'comprobado'
   | 'cerrar'
@@ -105,6 +106,10 @@ export type IconoNombre =
         }
         @case ('menos') {
           <path d="M5 12h14" />
+        }
+        @case ('editar') {
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
         }
         @case ('reloj') {
           <circle cx="12" cy="12" r="10" />

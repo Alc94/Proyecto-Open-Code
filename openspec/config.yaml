@@ -22,9 +22,9 @@ rules:
     - Indicar qué agente implementa cada parte (backend, frontend).
     - Indicar el impacto en seguridad.
   tasks:
-    - Prefijar cada tarea con el agente responsable: [backend], [frontend] o [seguridad].
+    - "Prefijar cada tarea con el agente responsable: [backend], [frontend] o [seguridad]."
     - Tareas de máximo 2 horas.
-    - Última tarea siempre: revisión por el revisor.
+    - "Última tarea siempre: revisión por el revisor."
 
 operations:
   apply:

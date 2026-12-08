@@ -1,0 +1,358 @@
+@if (esEdicion() && animalId() === null) {
+  <app-estado-vacio
+    titulo="No encontramos ese animal"
+    mensaje="El enlace no apunta a un animal válido. Vuelve al listado para elegir otro."
+  >
+    <a routerLink="/animales" class="boton-primario">Ir al listado de animales</a>
+  </app-estado-vacio>
+} @else if (esEdicion() && ficha.error()) {
+  @if (noEncontrado()) {
+    <app-estado-vacio
+      titulo="No encontramos ese animal"
+      mensaje="Puede que el enlace esté mal o que la ficha ya no exista. Vuelve al listado para elegir otro animal."
+    >
+      <a routerLink="/animales" class="boton-primario">Ir al listado de animales</a>
+    </app-estado-vacio>
+  } @else {
+    <app-error-carga [mensaje]="errorFicha()" (reintentar)="ficha.reload()" />
+  }
+} @else if (esEdicion() && !listo()) {
+  <div class="space-y-3" role="status" aria-label="Cargando datos del animal">
+    <app-esqueleto clase="h-9 w-56" />
+    <app-esqueleto clase="h-5 w-2/3" />
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      @for (hueco of [1, 2, 3, 4, 5, 6]; track hueco) {
+        <app-esqueleto clase="h-16" />
+      }
+    </div>
+  </div>
+} @else {
+  <form
+    [formGroup]="formulario"
+    (ngSubmit)="enviar()"
+    novalidate
+    class="mt-2"
+    [attr.aria-busy]="enviando()"
+  >
+    @if (mensajeGeneral(); as mensaje) {
+      <div
+        role="alert"
+        class="mb-4 flex items-start gap-3 rounded-lg border border-arcilla-200 bg-arcilla-50 p-4"
+      >
+        <app-icono nombre="alerta" clase="mt-0.5 size-5 text-arcilla-600" />
+        <div class="min-w-0 flex-1">
+          <p class="font-medium text-arcilla-900">No se pudo guardar</p>
+          <p class="mt-0.5 text-sm leading-relaxed text-arcilla-800">{{ mensaje }}</p>
+          @if (animalDesaparecido()) {
+            <a
+              routerLink="/animales"
+              class="mt-2 inline-flex text-sm font-semibold text-arcilla-800 underline underline-offset-4 hover:text-arcilla-900"
+            >
+              Volver al listado de animales
+            </a>
+          }
+        </div>
+        <button
+          type="button"
+          class="inline-flex size-7 shrink-0 items-center justify-center rounded-full text-arcilla-700 transition-colors hover:bg-arcilla-100"
+          aria-label="Cerrar aviso de error"
+          (click)="cerrarMensaje()"
+        >
+          <app-icono nombre="cerrar" clase="size-4" />
+        </button>
+      </div>
+    }
+
+    <div class="rounded-xl border border-bosque-200 bg-arena-50 p-4 sm:p-6">
+      <fieldset class="min-w-0 border-0 p-0">
+        <legend class="seccion-titulo">Datos del animal</legend>
+        <p class="mt-1 text-sm leading-relaxed text-bosque-600">
+          Todos los campos son obligatorios salvo los indicados como (opcional).
+        </p>
+
+        <div class="mt-5 grid gap-5 sm:grid-cols-2">
+          <div>
+            <label [for]="ids.nombre" class="dato-etiqueta">
+              Nombre <span class="text-arcilla-700" aria-hidden="true">*</span>
+            </label>
+            <input
+              [id]="ids.nombre"
+              type="text"
+              formControlName="nombre"
+              class="campo mt-1"
+              autocomplete="off"
+              aria-required="true"
+              [attr.aria-invalid]="hayError('nombre') ? 'true' : null"
+              [attr.aria-describedby]="descritoPor('nombre')"
+              [class.border-arcilla-400]="hayError('nombre')"
+            />
+            @if (mensajeCampo('nombre'); as error) {
+              <p [id]="errorId('nombre')" class="mt-1.5 text-xs font-medium text-arcilla-700">
+                {{ error }}
+              </p>
+            }
+          </div>
+
+          @if (esEdicion()) {
+            <div>
+              <p class="dato-etiqueta">Especie</p>
+              <div class="mt-1 rounded-md border border-bosque-200 bg-bosque-50 px-3.5 py-2.5">
+                @if (ficha.hasValue()) {
+                  <p class="text-sm font-medium text-bosque-900">
+                    {{ ficha.value()!.especie.nombreComun }}
+                  </p>
+                  <p class="text-xs italic text-bosque-600">
+                    {{ ficha.value()!.especie.nombreCientifico }}
+                  </p>
+                }
+              </div>
+              <p class="mt-1.5 text-xs text-bosque-600">
+                La especie no se puede cambiar después del alta.
+              </p>
+            </div>
+          } @else {
+            <div>
+              <label [for]="ids.especieId" class="dato-etiqueta">
+                Especie <span class="text-arcilla-700" aria-hidden="true">*</span>
+              </label>
+              <select
+                [id]="ids.especieId"
+                formControlName="especieId"
+                class="campo mt-1"
+                aria-required="true"
+                [attr.aria-busy]="especies.isLoading()"
+                [attr.aria-invalid]="hayError('especieId') ? 'true' : null"
+                [attr.aria-describedby]="descritoPor('especieId', ids.especieId + '-ayuda')"
+                [class.border-arcilla-400]="hayError('especieId')"
+              >
+                <option [ngValue]="null">Selecciona una especie</option>
+                @for (especie of catalogo(); track especie.id) {
+                  <option [ngValue]="especie.id">
+                    {{ especie.nombreComun }} ({{ especie.nombreCientifico }})
+                  </option>
+                }
+              </select>
+
+              @if (especies.isLoading()) {
+                <p [id]="ids.especieId + '-ayuda'" class="mt-1.5 text-xs text-bosque-600" role="status">
+                  Cargando especies…
+                </p>
+              } @else if (especies.error()) {
+                <p [id]="ids.especieId + '-ayuda'" class="mt-1.5 text-xs font-medium text-arcilla-700">
+                  No se pudieron cargar las especies.
+                  <button
+                    type="button"
+                    class="underline underline-offset-2 hover:text-arcilla-900"
+                    (click)="especies.reload()"
+                  >
+                    Reintentar
+                  </button>
+                </p>
+              } @else if (especies.hasValue() && catalogo().length === 0) {
+                <p [id]="ids.especieId + '-ayuda'" class="mt-1.5 text-xs text-bosque-600">
+                  No hay especies disponibles en el catálogo.
+                </p>
+              } @else {
+                <p [id]="ids.especieId + '-ayuda'" class="mt-1.5 text-xs text-bosque-600">
+                  Elige la especie a la que pertenece el animal.
+                </p>
+              }
+
+              @if (mensajeCampo('especieId'); as error) {
+                <p [id]="errorId('especieId')" class="mt-1.5 text-xs font-medium text-arcilla-700">
+                  {{ error }}
+                </p>
+              }
+            </div>
+          }
+
+          <div>
+            <label [for]="ids.sexo" class="dato-etiqueta">
+              Sexo <span class="text-arcilla-700" aria-hidden="true">*</span>
+            </label>
+            <select
+              [id]="ids.sexo"
+              formControlName="sexo"
+              class="campo mt-1"
+              aria-required="true"
+              [attr.aria-invalid]="hayError('sexo') ? 'true' : null"
+              [attr.aria-describedby]="descritoPor('sexo')"
+              [class.border-arcilla-400]="hayError('sexo')"
+            >
+              <option value="">Selecciona el sexo</option>
+              <option value="Macho">Macho</option>
+              <option value="Hembra">Hembra</option>
+            </select>
+            @if (mensajeCampo('sexo'); as error) {
+              <p [id]="errorId('sexo')" class="mt-1.5 text-xs font-medium text-arcilla-700">
+                {{ error }}
+              </p>
+            }
+          </div>
+
+          <div>
+            <label [for]="ids.fechaNacimiento" class="dato-etiqueta">
+              Fecha de nacimiento <span class="text-arcilla-700" aria-hidden="true">*</span>
+            </label>
+            <input
+              [id]="ids.fechaNacimiento"
+              type="date"
+              formControlName="fechaNacimiento"
+              class="campo mt-1"
+              [max]="hoy"
+              aria-required="true"
+              [attr.aria-invalid]="hayError('fechaNacimiento') ? 'true' : null"
+              [attr.aria-describedby]="descritoPor('fechaNacimiento', ids.fechaNacimiento + '-ayuda')"
+              [class.border-arcilla-400]="hayError('fechaNacimiento')"
+            />
+            <p [id]="ids.fechaNacimiento + '-ayuda'" class="mt-1 text-xs text-bosque-600">
+              No puede ser una fecha futura.
+            </p>
+            @if (mensajeCampo('fechaNacimiento'); as error) {
+              <p [id]="errorId('fechaNacimiento')" class="mt-1.5 text-xs font-medium text-arcilla-700">
+                {{ error }}
+              </p>
+            }
+          </div>
+
+          <div>
+            <label [for]="ids.pesoKg" class="dato-etiqueta">
+              Peso <span class="text-arcilla-700" aria-hidden="true">*</span>
+            </label>
+            <div class="relative mt-1">
+              <input
+                [id]="ids.pesoKg"
+                type="number"
+                formControlName="pesoKg"
+                inputmode="decimal"
+                step="0.01"
+                min="0.001"
+                max="20000"
+                class="campo pr-10"
+                aria-required="true"
+                [attr.aria-invalid]="hayError('pesoKg') ? 'true' : null"
+                [attr.aria-describedby]="descritoPor('pesoKg')"
+                [class.border-arcilla-400]="hayError('pesoKg')"
+              />
+              <span
+                class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-bosque-600"
+                aria-hidden="true"
+              >
+                kg
+              </span>
+            </div>
+            @if (mensajeCampo('pesoKg'); as error) {
+              <p [id]="errorId('pesoKg')" class="mt-1.5 text-xs font-medium text-arcilla-700">
+                {{ error }}
+              </p>
+            }
+          </div>
+
+          <div>
+            <label [for]="ids.recinto" class="dato-etiqueta">
+              Recinto <span class="text-arcilla-700" aria-hidden="true">*</span>
+            </label>
+            <input
+              [id]="ids.recinto"
+              type="text"
+              formControlName="recinto"
+              class="campo mt-1"
+              autocomplete="off"
+              aria-required="true"
+              [attr.aria-invalid]="hayError('recinto') ? 'true' : null"
+              [attr.aria-describedby]="descritoPor('recinto')"
+              [class.border-arcilla-400]="hayError('recinto')"
+            />
+            @if (mensajeCampo('recinto'); as error) {
+              <p [id]="errorId('recinto')" class="mt-1.5 text-xs font-medium text-arcilla-700">
+                {{ error }}
+              </p>
+            }
+          </div>
+
+          @if (hayTratamiento()) {
+            <div>
+              <p class="dato-etiqueta">Estado</p>
+              <div
+                class="mt-1 flex flex-wrap items-center gap-2 rounded-md border border-bosque-200 bg-bosque-50 px-3.5 py-2.5"
+              >
+                <app-estado-etiqueta valor="EnTratamiento" />
+                <span class="text-xs text-bosque-600">Derivado de un tratamiento activo.</span>
+              </div>
+            </div>
+          } @else {
+            <div>
+              <label [for]="ids.estado" class="dato-etiqueta">
+                Estado <span class="text-arcilla-700" aria-hidden="true">*</span>
+              </label>
+              <select
+                [id]="ids.estado"
+                formControlName="estado"
+                class="campo mt-1"
+                aria-required="true"
+                [attr.aria-invalid]="hayError('estado') ? 'true' : null"
+                [attr.aria-describedby]="descritoPor('estado')"
+                [class.border-arcilla-400]="hayError('estado')"
+              >
+                @for (opcion of estados; track opcion) {
+                  <option [value]="opcion">{{ etiqueta(opcion) }}</option>
+                }
+              </select>
+              @if (mensajeCampo('estado'); as error) {
+                <p [id]="errorId('estado')" class="mt-1.5 text-xs font-medium text-arcilla-700">
+                  {{ error }}
+                </p>
+              }
+            </div>
+          }
+
+          <div class="sm:col-span-2">
+            <label [for]="ids.fotoUrl" class="dato-etiqueta">Fotografía <span class="font-normal text-bosque-500">(opcional)</span></label>
+            <input
+              [id]="ids.fotoUrl"
+              type="url"
+              formControlName="fotoUrl"
+              class="campo mt-1"
+              placeholder="https://ejemplo.com/fotografia.jpg"
+              inputmode="url"
+              [attr.aria-invalid]="hayError('fotoUrl') ? 'true' : null"
+              [attr.aria-describedby]="descritoPor('fotoUrl', ids.fotoUrl + '-ayuda')"
+              [class.border-arcilla-400]="hayError('fotoUrl')"
+            />
+            <p [id]="ids.fotoUrl + '-ayuda'" class="mt-1 text-xs text-bosque-600">
+              URL completa de una imagen. Si se deja vacía, la ficha mostrará la inicial del animal.
+            </p>
+            @if (mensajeCampo('fotoUrl'); as error) {
+              <p [id]="errorId('fotoUrl')" class="mt-1.5 text-xs font-medium text-arcilla-700">
+                {{ error }}
+              </p>
+            }
+          </div>
+        </div>
+      </fieldset>
+
+      <div
+        class="mt-6 flex flex-col-reverse gap-3 border-t border-bosque-200 pt-5 sm:flex-row sm:items-center sm:justify-end"
+      >
+        <a [routerLink]="rutaCancelar()" class="boton-secundario">Cancelar</a>
+        <button
+          type="submit"
+          class="boton-primario"
+          [disabled]="enviando()"
+          [attr.aria-busy]="enviando()"
+        >
+          @if (enviando()) {
+            <span
+              class="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white"
+              aria-hidden="true"
+            ></span>
+            Guardando…
+          } @else {
+            <app-icono nombre="comprobado" clase="size-4" />
+            {{ textoGuardar() }}
+          }
+        </button>
+      </div>
+    </div>
+  </form>
+}

@@ -38,16 +38,15 @@ public sealed record CrearAnimalRequest
     public string? FotoUrl { get; init; }
 }
 
-/// <summary>Datos para actualizar por completo un animal.</summary>
+/// <summary>
+/// Datos para actualizar por completo un animal.
+/// La especie no forma parte de la petición: se conserva la que ya tiene el animal.
+/// </summary>
 public sealed record ActualizarAnimalRequest
 {
     /// <summary>Nombre propio del animal.</summary>
     [Required, MaxLength(60)]
     public required string Nombre { get; init; }
-
-    /// <summary>Identificador de la especie a la que pertenece.</summary>
-    [Range(1, int.MaxValue)]
-    public required int EspecieId { get; init; }
 
     /// <summary>Sexo del animal: Macho o Hembra.</summary>
     [Required, ValorDeDominio(nameof(ValoresDominio.Sexos))]

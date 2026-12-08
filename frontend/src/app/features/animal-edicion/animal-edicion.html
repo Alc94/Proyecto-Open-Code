@@ -1,0 +1,35 @@
+<div class="pagina">
+  <nav aria-label="Migas de pan" class="text-sm text-bosque-600">
+    <ol class="flex flex-wrap items-center gap-2">
+      <li>
+        <a routerLink="/animales" class="font-medium transition-colors hover:text-bosque-900">
+          Animales
+        </a>
+      </li>
+      <li aria-hidden="true" class="text-bosque-400">/</li>
+      @if (animalId()) {
+        <li>
+          <a
+            [routerLink]="['/animales', animalId()]"
+            class="font-medium transition-colors hover:text-bosque-900"
+          >
+            Ficha
+          </a>
+        </li>
+        <li aria-hidden="true" class="text-bosque-400">/</li>
+      }
+      <li aria-current="page" class="font-medium text-bosque-900">Editar</li>
+    </ol>
+  </nav>
+
+  <header class="mt-4">
+    <p class="text-sm font-medium text-bosque-600">Censo del zoo</p>
+    <h1 class="titulo-pagina mt-1">Editar animal</h1>
+    <p class="subtitulo-pagina">
+      Actualiza los datos del ejemplar. La especie se mantiene desde el alta y el estado
+      En tratamiento depende de sus tratamientos activos.
+    </p>
+  </header>
+
+  <app-animal-formulario modo="edicion" [animalId]="animalId()" class="mt-6 block" />
+</div>
