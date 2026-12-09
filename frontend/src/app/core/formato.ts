@@ -37,7 +37,7 @@ const VARIANTES: Record<TipoEtiqueta, Record<string, string>> = {
     Activo: 'bg-bosque-100 text-bosque-800 ring-bosque-200',
     EnObservacion: 'bg-ambar-100 text-ambar-800 ring-ambar-200',
     EnTratamiento: 'bg-arcilla-100 text-arcilla-800 ring-arcilla-200',
-    Cuarentena: 'bg-stone-100 text-stone-700 ring-stone-200',
+    Cuarentena: 'bg-estado-cuarentena-suave text-estado-cuarentena ring-estado-cuarentena-punto',
   },
   alerta: {
     Abierta: 'bg-arcilla-100 text-arcilla-800 ring-arcilla-200',
@@ -48,17 +48,17 @@ const VARIANTES: Record<TipoEtiqueta, Record<string, string>> = {
     Baja: 'bg-bosque-100 text-bosque-700 ring-bosque-200',
     Media: 'bg-ambar-100 text-ambar-800 ring-ambar-200',
     Alta: 'bg-arcilla-100 text-arcilla-800 ring-arcilla-200',
-    Critica: 'bg-red-100 text-red-800 ring-red-200',
+    Critica: 'bg-estado-tratamiento-suave text-estado-tratamiento ring-estado-tratamiento-punto',
   },
   dieta: {
     Propuesta: 'bg-ambar-100 text-ambar-800 ring-ambar-200',
     Validada: 'bg-bosque-100 text-bosque-800 ring-bosque-200',
-    Descartada: 'bg-stone-100 text-stone-700 ring-stone-200',
+    Descartada: 'bg-per-superficie text-per-tenue ring-per-borde',
   },
 };
 
 const CONSERVACION: Record<string, string> = {
-  'En peligro crítico': 'bg-red-100 text-red-800 ring-red-200',
+  'En peligro crítico': 'bg-arcilla-100 text-arcilla-800 ring-arcilla-200',
   'En peligro': 'bg-arcilla-100 text-arcilla-800 ring-arcilla-200',
   Vulnerable: 'bg-ambar-100 text-ambar-800 ring-ambar-200',
   'Casi amenazado': 'bg-ambar-100 text-ambar-800 ring-ambar-200',
@@ -70,19 +70,19 @@ export function etiqueta(valor: string): string {
 }
 
 export function clasesConservacion(valor: string): string {
-  const variante = CONSERVACION[valor] ?? 'bg-stone-100 text-stone-700 ring-stone-200';
+  const variante = CONSERVACION[valor] ?? 'bg-per-superficie text-per-tenue ring-per-borde';
   return `${BASE_ETIQUETA} ${variante}`;
 }
 
 export function clasesEtiqueta(tipo: TipoEtiqueta, valor: string): string {
-  const variante = VARIANTES[tipo][valor] ?? 'bg-stone-100 text-stone-700 ring-stone-200';
+  const variante = VARIANTES[tipo][valor] ?? 'bg-per-superficie text-per-tenue ring-per-borde';
   return `${BASE_ETIQUETA} ${variante}`;
 }
 
 export function barraGravedad(gravedad: string): string {
   switch (gravedad) {
     case 'Critica':
-      return 'bg-red-700';
+      return 'bg-arcilla-700';
     case 'Alta':
       return 'bg-arcilla-500';
     case 'Media':

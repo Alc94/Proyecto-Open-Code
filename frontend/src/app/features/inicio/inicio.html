@@ -5,31 +5,7 @@
   Saltar al contenido
 </a>
 
-<header class="sticky top-0 z-30 border-b border-bosque-800 bg-bosque-950 text-white">
-  <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-10">
-    <a routerLink="/" class="flex items-center gap-2.5 sm:gap-3" aria-label="Zoo-Logic, inicio">
-      <span class="grid size-9 place-items-center rounded-full border border-bosque-600/70 bg-bosque-900 text-ambar-400 sm:size-10">
-        <app-icono nombre="animales" clase="size-5" />
-      </span>
-      <span class="font-display text-xl font-semibold tracking-tight sm:text-2xl">Zoo-Logic</span>
-    </a>
-
-    <nav class="hidden items-center gap-6 text-sm text-bosque-200 md:flex" aria-label="Secciones del zoológico">
-      <a href="#labor" class="transition-colors hover:text-white">Nuestra labor</a>
-      <a href="#especies" class="transition-colors hover:text-white">Especies</a>
-      <a href="#visita" class="transition-colors hover:text-white">Visita</a>
-    </nav>
-
-    <a
-      routerLink="/panel"
-      class="inline-flex items-center gap-1.5 rounded-md border border-bosque-700 px-3 py-1.5 text-xs font-medium text-bosque-200 transition-colors hover:border-bosque-500 hover:text-white"
-    >
-      <app-icono nombre="escudo" clase="size-3.5" />
-      <span class="hidden sm:inline">Zona del personal</span>
-      <span class="sm:hidden">Personal</span>
-    </a>
-  </div>
-</header>
+<app-publico-cabecera />
 
 <main id="contenido">
   <section class="relative overflow-hidden bg-bosque-950 text-white">
@@ -334,16 +310,4 @@
   </section>
 </main>
 
-<footer class="bg-bosque-950 text-bosque-200">
-  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm sm:px-6 lg:px-10">
-    <div class="flex items-center gap-2.5">
-      <span class="grid size-8 place-items-center rounded-full border border-bosque-700 bg-bosque-900 text-ambar-400">
-        <app-icono nombre="animales" clase="size-4" />
-      </span>
-      <span class="font-display text-lg font-semibold text-white">Zoo-Logic</span>
-    </div>
-    <p class="text-xs leading-relaxed text-bosque-300">
-      Demostración con datos ficticios. No sustituye la información oficial del centro.
-    </p>
-  </div>
-</footer>
+<app-publico-pie />

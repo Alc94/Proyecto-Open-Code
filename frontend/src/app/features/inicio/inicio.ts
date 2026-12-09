@@ -8,11 +8,13 @@ import { ErrorCarga } from '../../shared/components/error-carga/error-carga';
 import { Esqueleto } from '../../shared/components/esqueleto/esqueleto';
 import { EstadoVacio } from '../../shared/components/estado-vacio/estado-vacio';
 import { Icono } from '../../shared/components/icono/icono';
+import { PublicoCabecera } from '../../shared/layout/publico-cabecera/publico-cabecera';
+import { PublicoPie } from '../../shared/layout/publico-pie/publico-pie';
 
 /** Portada pública del zoológico; el acceso al panel queda como zona del personal. */
 @Component({
   selector: 'app-inicio',
-  imports: [RouterLink, ErrorCarga, Esqueleto, EstadoVacio, Icono],
+  imports: [RouterLink, ErrorCarga, Esqueleto, EstadoVacio, Icono, PublicoCabecera, PublicoPie],
   templateUrl: './inicio.html',
 })
 export class Inicio {

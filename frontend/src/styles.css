@@ -1,13 +1,76 @@
-@import '@fontsource-variable/fraunces';
-@import '@fontsource-variable/public-sans';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-sans/700.css';
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Public Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif-cursiva: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-personal: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --color-bruma: #eef1e8;
   --color-tinta: #17231d;
+
+  /* Zona publica */
+  --color-pub-fondo: #faf6ec;
+  --color-pub-tinta: #0e2a1f;
+  --color-pub-cielo: #fcd98e;
+  --color-pub-cielo-suave: #fde7b5;
+  --color-pub-sol: #f9c564;
+  --color-pub-coral: #ef6f4f;
+  --color-pub-coral-suave: #f59a82;
+  --color-pub-ambar: #f5b83d;
+  --color-pub-menta: #5fd3a0;
+  --color-pub-menta-suave: #9be6c4;
+  --color-pub-verde-1: #3a9468;
+  --color-pub-verde-2: #1f6b45;
+  --color-pub-verde-3: #0e2a1f;
+  --color-pub-texto: #4a6154;
+  --color-pub-tinta-calida: #14261c;
+  --color-pub-coral-texto: #c2412d;
+  --color-pub-plan-amigos: #f08a6e;
+  --color-pub-plan-colegios: #6fd6a8;
+  --color-pub-neutro: #e8eeea;
+  --color-pub-linea: #eee7d3;
+  --color-pub-linea-pie: #e6dfca;
+
+  /* Zona del personal */
+  --color-per-fondo: #f2f5f3;
+  --color-per-tarjeta: #ffffff;
+  --color-per-borde: #dde5e0;
+  --color-per-linea: #e8eeea;
+  --color-per-tinta: #16231d;
+  --color-per-suave: #46574e;
+  --color-per-tenue: #5d6f66;
+  --color-per-menu: #0e2a1f;
+  --color-per-menu-activo: #1f5a43;
+  --color-per-menu-texto: #b9d0c1;
+  --color-per-menu-hover: #17402f;
+  --color-per-menu-tenue: #8fa79a;
+  --color-per-acento: #0e6b47;
+  --color-per-superficie: #e8eeea;
+  --color-per-fila-hover: #f1f6f3;
+  --color-per-control: #c9d5ce;
+
+  /* Estados */
+  --color-estado-activo: #0b6b45;
+  --color-estado-activo-suave: #e1f3ea;
+  --color-estado-activo-punto: #1f9d68;
+  --color-estado-tratamiento: #b23a22;
+  --color-estado-tratamiento-suave: #fbe6e0;
+  --color-estado-tratamiento-punto: #d9532f;
+  --color-estado-cuarentena: #8a5a06;
+  --color-estado-cuarentena-suave: #fcefd2;
+  --color-estado-cuarentena-punto: #d99a1c;
+  --color-estado-observacion: #0b6377;
+  --color-estado-observacion-suave: #def2f6;
+  --color-estado-observacion-punto: #1893b0;
 
   --color-bosque-50: #f2f7f4;
   --color-bosque-100: #e3eee7;
@@ -31,12 +94,14 @@
   --color-ambar-400: #e0ac3c;
   --color-ambar-500: #d19422;
   --color-ambar-600: #b27a14;
+  --color-ambar-700: #965f12;
   --color-ambar-800: #7a5310;
   --color-ambar-900: #5e3f0d;
 
   --color-arcilla-50: #fbf0ec;
   --color-arcilla-100: #f6ded6;
   --color-arcilla-200: #ebc1b3;
+  --color-arcilla-400: #d98063;
   --color-arcilla-500: #c2674d;
   --color-arcilla-600: #ad513a;
   --color-arcilla-700: #8e3f2d;
@@ -98,7 +163,7 @@
   }
 
   .campo {
-    @apply w-full rounded-md border border-bosque-300 bg-white px-3.5 py-2.5 text-sm text-tinta placeholder:text-bosque-400 focus:border-bosque-500 focus:outline-none focus:ring-2 focus:ring-bosque-500/20;
+    @apply w-full rounded-md border border-bosque-300 bg-white px-3.5 py-2.5 text-sm text-tinta placeholder:text-bosque-400 focus:border-bosque-600 focus:ring-2 focus:ring-bosque-600/40;
   }
 
   .seccion-titulo {
@@ -111,6 +176,11 @@
 
   .dato-valor {
     @apply mt-0.5 text-sm font-medium text-tinta;
+  }
+
+  /* La zona del personal usa IBM Plex Sans tambien en sus titulares. */
+  app-panel-layout .font-display {
+    font-family: var(--font-personal);
   }
 }
 
