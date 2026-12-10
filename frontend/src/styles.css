@@ -240,6 +240,53 @@
     color: var(--color-pub-fondo);
   }
 
+  /* Ficha, formularios y alimentacion: tarjetas del tema claro. */
+  .tarjeta-per {
+    @apply rounded-xl border border-per-borde bg-per-tarjeta;
+  }
+
+  .tarjeta-per-hover {
+    @apply transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-per-control hover:shadow-[0_8px_20px_rgba(14,42,31,0.07)] motion-reduce:translate-y-0 motion-reduce:transition-none;
+  }
+
+  /* Pestanas reales de Alimentacion. */
+  .pestanas {
+    @apply inline-flex max-w-full flex-wrap items-center gap-1 rounded-lg border border-per-borde bg-per-superficie p-[3px];
+  }
+
+  .pestana {
+    @apply inline-flex min-h-11 items-center gap-2 rounded-md px-3.5 text-[13px] font-medium text-per-tenue transition-colors hover:text-per-tinta motion-reduce:transition-none;
+  }
+
+  .pestana[aria-selected='true'] {
+    background-color: var(--color-per-tarjeta);
+    color: var(--color-per-menu);
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(14, 42, 31, 0.1);
+  }
+
+  .pestana-contador {
+    @apply rounded-full bg-per-fondo px-2 py-0.5 text-[11px] font-semibold tabular-nums text-per-suave;
+  }
+
+  /* Tarjetas de dieta: color por estado aprobado. */
+  .dieta-tarjeta {
+    @apply overflow-hidden rounded-xl border border-per-borde bg-per-tarjeta transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(14,42,31,0.07)] motion-reduce:translate-y-0 motion-reduce:transition-none;
+    border-left-width: 4px;
+  }
+
+  .dieta-tarjeta--propuesta {
+    border-left-color: var(--color-estado-cuarentena-punto);
+  }
+
+  .dieta-tarjeta--validada {
+    border-left-color: var(--color-estado-activo-punto);
+  }
+
+  .dieta-tarjeta--descartada {
+    border-left-color: var(--color-per-control);
+  }
+
   /* La zona del personal usa IBM Plex Sans en todo su arbol, titulares incluidos.
      La zona publica conserva Plus Jakarta Sans y Bricolage Grotesque. */
   app-panel-layout,
@@ -258,6 +305,39 @@
     opacity: 1;
     transform: none;
   }
+}
+
+/* Aviso flotante de confirmacion (ficha). Entra y sale con animate.enter/leave. */
+@keyframes aviso-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes aviso-salir {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.aviso-entrar {
+  animation: aviso-entrar 220ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.aviso-salir {
+  animation: aviso-salir 180ms ease-in both;
 }
 
 .pagina {
