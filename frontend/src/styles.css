@@ -39,6 +39,8 @@
   --color-pub-neutro: #e8eeea;
   --color-pub-linea: #eee7d3;
   --color-pub-linea-pie: #e6dfca;
+  /* Acento publico (etiquetas y enlaces de la portada). */
+  --color-pub-acento: #0e6b47;
 
   /* Zona del personal */
   --color-per-fondo: #f2f5f3;
@@ -178,6 +180,46 @@
     @apply mt-0.5 text-sm font-medium text-tinta;
   }
 
+  /* Portada publica */
+  .pub-eyebrow {
+    @apply inline-block rounded-full bg-pub-tinta px-4 py-2 text-[13px] font-bold uppercase tracking-[0.08em] text-pub-cielo;
+  }
+
+  .pub-titular {
+    @apply font-display font-extrabold leading-[0.98] tracking-[-0.045em] text-pub-tinta;
+  }
+
+  .pub-cta {
+    @apply inline-flex items-center justify-center rounded-full text-[17px] font-bold transition-transform duration-200 hover:-translate-y-[3px] motion-reduce:translate-y-0 motion-reduce:transition-none;
+  }
+
+  .pub-info-etiqueta {
+    @apply text-[12px] font-bold uppercase tracking-[0.08em] text-pub-acento;
+  }
+
+  .pub-info-valor {
+    @apply mt-0.5 text-[18px] font-bold text-pub-tinta;
+  }
+
+  .pub-eyebrow-seccion {
+    @apply text-[13px] font-bold uppercase tracking-[0.1em] text-pub-acento;
+  }
+
+  .pub-titulo-seccion {
+    @apply font-display text-[clamp(2.25rem,5vw,3.25rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-pub-tinta;
+  }
+
+  .pub-plan-tab {
+    @apply inline-flex min-h-11 items-center rounded-full border-2 border-pub-tinta px-[clamp(1.25rem,3vw,1.625rem)] py-[13px] text-[clamp(0.9375rem,2vw,1rem)] font-bold transition-[background-color,color,transform] duration-200 hover:-translate-y-0.5 motion-reduce:translate-y-0 motion-reduce:transition-none;
+    background-color: transparent;
+    color: var(--color-pub-tinta);
+  }
+
+  .pub-plan-tab[aria-selected='true'] {
+    background-color: var(--color-pub-tinta);
+    color: var(--color-pub-fondo);
+  }
+
   /* La zona del personal usa IBM Plex Sans tambien en sus titulares. */
   app-panel-layout .font-display {
     font-family: var(--font-personal);
@@ -198,4 +240,23 @@
 
 .pagina {
   animation: aparecer 380ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+/* Entrada de contenido con `animate.enter` (planificador y detalle de especies). */
+.aparecer {
+  animation: aparecer 380ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+/* Panel del planificador: el color de fondo cambia segun la pestana. */
+.pub-plan-panel {
+  border-radius: 28px;
+  overflow: hidden;
+  color: var(--color-pub-tinta-calida);
+  transition: background-color 350ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pub-plan-panel {
+    transition: none;
+  }
 }
