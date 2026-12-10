@@ -5,7 +5,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
 import { ZooApi } from '../../core/api/zoo-api';
-import { etiqueta, textoError } from '../../core/formato';
+import { etiqueta, inicial, textoError } from '../../core/formato';
 import { AnimalLista, Pagina } from '../../core/models/zoo.model';
 import { ErrorCarga } from '../../shared/components/error-carga/error-carga';
 import { Esqueleto } from '../../shared/components/esqueleto/esqueleto';
@@ -41,11 +41,11 @@ export class Animales {
   protected readonly tamanoPagina = 12;
 
   protected readonly estados = [
-    { valor: '', texto: 'Todos los estados' },
+    { valor: '', texto: 'Todos' },
     { valor: 'Activo', texto: 'Activo' },
-    { valor: 'EnObservacion', texto: 'En observación' },
     { valor: 'EnTratamiento', texto: 'En tratamiento' },
     { valor: 'Cuarentena', texto: 'Cuarentena' },
+    { valor: 'EnObservacion', texto: 'En observación' },
   ];
 
   protected readonly animales = httpResource<Pagina<AnimalLista>>(() =>
@@ -93,6 +93,7 @@ export class Animales {
   );
 
   protected readonly etiqueta = etiqueta;
+  protected readonly inicial = inicial;
 
   constructor() {
     this.busqueda$
@@ -128,7 +129,7 @@ export class Animales {
   protected claseAlertas(animal: AnimalLista): string {
     return (
       'inline-flex items-center gap-1 text-xs font-medium ' +
-      (animal.tieneAlertaGrave ? 'text-arcilla-700' : 'text-ambar-600')
+      (animal.tieneAlertaGrave ? 'text-estado-tratamiento' : 'text-estado-cuarentena')
     );
   }
 }

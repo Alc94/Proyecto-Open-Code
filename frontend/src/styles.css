@@ -149,35 +149,55 @@
 
 @layer components {
   .titulo-pagina {
-    @apply font-display text-3xl font-semibold tracking-tight text-bosque-950 sm:text-4xl;
+    @apply text-[26px] font-semibold leading-tight tracking-[-0.02em] text-per-tinta sm:text-[32px];
   }
 
   .subtitulo-pagina {
-    @apply mt-2 max-w-2xl text-sm leading-relaxed text-bosque-700 sm:text-base;
+    @apply mt-2 max-w-2xl text-sm leading-relaxed text-per-suave sm:text-[15px];
   }
 
   .boton-primario {
-    @apply inline-flex items-center justify-center gap-2 rounded-md bg-bosque-800 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-bosque-700 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-per-acento px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-per-menu-activo disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .boton-secundario {
-    @apply inline-flex items-center justify-center gap-2 rounded-md border border-bosque-300 bg-arena-50 px-3.5 py-2 text-sm font-medium text-bosque-800 transition-colors hover:border-bosque-400 hover:bg-bosque-50 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-per-control bg-per-tarjeta px-3.5 py-2 text-sm font-medium text-per-tinta transition-colors hover:border-per-acento hover:bg-per-fila-hover disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .campo {
-    @apply w-full rounded-md border border-bosque-300 bg-white px-3.5 py-2.5 text-sm text-tinta placeholder:text-bosque-400 focus:border-bosque-600 focus:ring-2 focus:ring-bosque-600/40;
+    @apply w-full rounded-lg border border-per-control bg-per-tarjeta px-3.5 py-2.5 text-sm text-per-tinta placeholder:text-per-tenue focus:border-per-acento focus:ring-2 focus:ring-per-acento/30;
   }
 
   .seccion-titulo {
-    @apply font-display text-2xl font-semibold tracking-tight text-bosque-950;
+    @apply text-[17px] font-semibold tracking-[-0.01em] text-per-tinta;
   }
 
   .dato-etiqueta {
-    @apply text-xs font-medium text-bosque-600;
+    @apply text-xs font-medium text-per-tenue;
   }
 
   .dato-valor {
-    @apply mt-0.5 text-sm font-medium text-tinta;
+    @apply mt-0.5 text-sm font-medium text-per-tinta;
+  }
+
+  /* Panel: tarjetas KPI con sparkline decorativa. */
+  .kpi {
+    @apply block rounded-xl border border-per-borde bg-per-tarjeta p-[18px] text-left transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-[3px] hover:border-per-acento hover:shadow-[0_8px_20px_rgba(14,42,31,0.08)] motion-reduce:translate-y-0 motion-reduce:transition-none;
+  }
+
+  /* Animales: filtro segmentado sobre el estado. */
+  .filtro-segmentado {
+    @apply inline-flex max-w-full flex-wrap items-center gap-1 rounded-lg border border-per-borde bg-per-superficie p-[3px];
+  }
+
+  .filtro-chip {
+    @apply inline-flex min-h-11 items-center rounded-md px-3 text-[13px] font-medium text-per-tenue transition-colors hover:text-per-tinta motion-reduce:transition-none;
+  }
+
+  .filtro-chip[aria-pressed='true'] {
+    background-color: var(--color-per-tarjeta);
+    color: var(--color-per-menu);
+    box-shadow: 0 1px 2px rgba(14, 42, 31, 0.1);
   }
 
   /* Portada publica */
@@ -220,7 +240,9 @@
     color: var(--color-pub-fondo);
   }
 
-  /* La zona del personal usa IBM Plex Sans tambien en sus titulares. */
+  /* La zona del personal usa IBM Plex Sans en todo su arbol, titulares incluidos.
+     La zona publica conserva Plus Jakarta Sans y Bricolage Grotesque. */
+  app-panel-layout,
   app-panel-layout .font-display {
     font-family: var(--font-personal);
   }

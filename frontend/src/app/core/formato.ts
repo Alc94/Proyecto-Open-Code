@@ -30,14 +30,14 @@ const ETIQUETAS: Record<string, string> = {
 };
 
 const BASE_ETIQUETA =
-  'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset';
+  'inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold ring-1 ring-inset ring-transparent';
 
 const VARIANTES: Record<TipoEtiqueta, Record<string, string>> = {
   animal: {
-    Activo: 'bg-bosque-100 text-bosque-800 ring-bosque-200',
-    EnObservacion: 'bg-ambar-100 text-ambar-800 ring-ambar-200',
-    EnTratamiento: 'bg-arcilla-100 text-arcilla-800 ring-arcilla-200',
-    Cuarentena: 'bg-estado-cuarentena-suave text-estado-cuarentena ring-estado-cuarentena-punto',
+    Activo: 'bg-estado-activo-suave text-estado-activo',
+    EnObservacion: 'bg-estado-observacion-suave text-estado-observacion',
+    EnTratamiento: 'bg-estado-tratamiento-suave text-estado-tratamiento',
+    Cuarentena: 'bg-estado-cuarentena-suave text-estado-cuarentena',
   },
   alerta: {
     Abierta: 'bg-arcilla-100 text-arcilla-800 ring-arcilla-200',
