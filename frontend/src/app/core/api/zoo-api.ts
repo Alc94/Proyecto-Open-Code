@@ -16,6 +16,11 @@ export class ZooApi {
     return this.conUrl('/api/alertas', filtros);
   }
 
+  /** URL del análisis de alertas con IA simulada (POST). */
+  analizarAlertas(): string {
+    return '/api/alertas/analizar';
+  }
+
   especies(filtros: { grupo?: string; tipoDieta?: string; texto?: string } = {}): string {
     return this.conUrl('/api/especies', filtros);
   }
@@ -60,6 +65,11 @@ export class ZooApi {
 
   dieta(id: number): string {
     return `/api/dietas/${id}`;
+  }
+
+  /** URL de generación de una propuesta de dieta con IA simulada (POST). */
+  generarDieta(): string {
+    return '/api/dietas/generar';
   }
 
   private conUrl(base: string, parametros: Parametros): string {

@@ -1,9 +1,15 @@
-import { httpResource } from '@angular/common/http';
-import { Component, computed, inject } from '@angular/core';
+import { HttpClient, httpResource } from '@angular/common/http';
+import { Component, computed, inject, signal } from '@angular/core';
 import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
 import { ZooApi } from '../../core/api/zoo-api';
-import { Alerta, ResumenPanel } from '../../core/models/zoo.model';
+import {
+  Alerta,
+  AnalizarAlertas,
+  ResumenPanel,
+  ResultadoAnalisisAlertas,
+} from '../../core/models/zoo.model';
 import { barraGravedad, textoError } from '../../core/formato';
 import { ErrorCarga } from '../../shared/components/error-carga/error-carga';
 import { Esqueleto } from '../../shared/components/esqueleto/esqueleto';
@@ -54,10 +60,15 @@ const TRAZO: Record<Tono, string> = {
 })
 export class Panel {
   private readonly api = inject(ZooApi);
+  private readonly http = inject(HttpClient);
 
   protected readonly fechaHoy = new Date();
   protected readonly resumen = httpResource<ResumenPanel>(() => this.api.resumenPanel());
   protected readonly alertas = httpResource<Alerta[]>(() => this.api.alertas({ estado: 'Abierta' }));
+
+  protected readonly analizando = signal(false);
+  protected readonly resultadoAnalisis = signal<ResultadoAnalisisAlertas | null>(null);
+  protected readonly errorAnalisis = signal('');
 
   protected readonly tarjetas = computed<TarjetaResumen[]>(() => {
     if (!this.resumen.hasValue()) {
@@ -158,6 +169,40 @@ export class Panel {
   protected actualizar(): void {
     this.resumen.reload();
     this.alertas.reload();
+  }
+
+  /**
+   * Lanza el análisis de alertas con IA simulada sobre todo el censo.
+   * Al terminar con éxito refresca las alertas y el resumen sin cambiar de pantalla.
+   */
+  protected async analizarAlertas(): Promise<void> {
+    if (this.analizando()) {
+      return;
+    }
+
+    this.analizando.set(true);
+    this.errorAnalisis.set('');
+    this.resultadoAnalisis.set(null);
+
+    try {
+      const cuerpo: AnalizarAlertas = {};
+      const resultado = await firstValueFrom(
+        this.http.post<ResultadoAnalisisAlertas>(this.api.analizarAlertas(), cuerpo),
+      );
+
+      this.resultadoAnalisis.set(resultado);
+      this.alertas.reload();
+      this.resumen.reload();
+    } catch (error) {
+      this.errorAnalisis.set(
+        textoError(
+          error,
+          'No se pudo completar el análisis de alertas. Inténtalo de nuevo.',
+        ),
+      );
+    } finally {
+      this.analizando.set(false);
+    }
   }
 
   protected clasePunto(tono: Tono): string {

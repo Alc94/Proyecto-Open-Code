@@ -86,9 +86,12 @@
         <span class="grid size-[46px] shrink-0 place-items-center rounded-[14px] bg-pub-cielo-suave text-pub-tinta">
           <app-icono nombre="reloj" clase="size-6" />
         </span>
-        <div>
+        <div class="min-w-0">
           <dt class="pub-info-etiqueta">Horario</dt>
-          <dd class="pub-info-valor">{{ datosVisita.horario }}</dd>
+          <dd class="pub-info-valor">{{ datosVisita.horarioResumen }}</dd>
+          <dd class="mt-1 text-[13px] font-medium leading-snug text-pub-texto">
+            {{ datosVisita.horarioDetalle }}
+          </dd>
         </div>
       </div>
 
@@ -96,7 +99,7 @@
         <span class="grid size-[46px] shrink-0 place-items-center rounded-[14px] bg-pub-coral/20 text-pub-tinta">
           <app-icono nombre="recinto" clase="size-6" />
         </span>
-        <div>
+        <div class="min-w-0">
           <dt class="pub-info-etiqueta">Cómo llegar</dt>
           <dd class="pub-info-valor">{{ datosVisita.direccion }}</dd>
         </div>
@@ -106,9 +109,12 @@
         <span class="grid size-[46px] shrink-0 place-items-center rounded-[14px] bg-pub-menta/25 text-pub-tinta">
           <app-icono nombre="entrada" clase="size-6" />
         </span>
-        <div>
+        <div class="min-w-0">
           <dt class="pub-info-etiqueta">Entradas desde</dt>
           <dd class="pub-info-valor">{{ datosVisita.precio }}</dd>
+          <dd class="mt-1 text-[13px] font-medium leading-snug text-pub-texto">
+            {{ datosVisita.precioDetalle }}
+          </dd>
         </div>
       </div>
     </dl>

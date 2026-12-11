@@ -131,6 +131,27 @@ public static class AlimentacionEndpoints
             .ProducesValidationProblem()
             .WithTags("Alimentacion");
 
+        app.MapPost("/api/dietas/generar", async Task<Created<DietaGeneradaResponse>> (
+                GenerarDietaRequest request,
+                IReglasDietaService servicio,
+                CancellationToken cancellationToken) =>
+            {
+                var resultado = await servicio.GenerarAsync(request, cancellationToken);
+                return TypedResults.Created($"/api/dietas/{resultado.Dieta.Id}", resultado);
+            })
+            .WithName("GenerarDieta")
+            .WithSummary("Genera una propuesta de dieta con IA simulada.")
+            .WithDescription(
+                "Elabora una dieta Propuesta a partir del tipo de dieta y el grupo de la especie, " +
+                "con raciones calculadas por el peso del animal. Responde 201 con Location; 404 si el " +
+                "animal no existe; 409 si la especie ya tiene una propuesta pendiente, el peso no es " +
+                "positivo o no hay alimentos compatibles. Nunca valida ni aplica la dieta.")
+            .Produces<DietaGeneradaResponse>(StatusCodes.Status201Created)
+            .ProducesValidationProblem()
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status409Conflict)
+            .WithTags("Alimentacion");
+
         return app;
     }
 }

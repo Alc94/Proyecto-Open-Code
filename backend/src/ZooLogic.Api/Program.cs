@@ -55,6 +55,8 @@ builder.Services.AddScoped<IAlimentoService, AlimentoService>();
 builder.Services.AddScoped<IDietaService, DietaService>();
 builder.Services.AddScoped<IRegistroAlimentacionService, RegistroAlimentacionService>();
 builder.Services.AddScoped<IPanelService, PanelService>();
+builder.Services.AddScoped<IReglasAlertasService, ReglasAlertasService>();
+builder.Services.AddScoped<IReglasDietaService, ReglasDietaService>();
 
 var app = builder.Build();
 

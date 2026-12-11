@@ -33,7 +33,7 @@ const PLANES: readonly Plan[] = [
     titulo: 'Un día para ir sin prisas y con los más pequeños.',
     texto:
       'Un recorrido pensado para disfrutar de cada especie con calma, con zonas de descanso y tiempo para volver a ver a tu animal favorito.',
-    incluye: ['Entrada general', 'Mapa del recorrido', '[EXTRA OPCIONAL]'],
+    incluye: ['Entrada general', 'Mapa del recorrido', 'Souvenir de regalo'],
   },
   {
     id: 'amigos',
@@ -43,7 +43,7 @@ const PLANES: readonly Plan[] = [
     titulo: 'Una escapada diferente, a vuestro ritmo.',
     texto:
       'Planificad la visita en grupo y descubrid las especies más curiosas, con la información de cada animal a un toque de distancia.',
-    incluye: ['Entrada general', 'Ruta de las especies más vistas', '[EXTRA OPCIONAL]'],
+    incluye: ['Entrada general', 'Ruta de las especies más vistas', 'Souvenir de regalo'],
   },
   {
     id: 'colegios',
@@ -53,7 +53,7 @@ const PLANES: readonly Plan[] = [
     titulo: 'Aprender sobre la naturaleza viéndola de cerca.',
     texto:
       'Visitas pensadas para grupos escolares, con contenido adaptado a cada etapa y la cercanía de un equipo que cuida de los animales.',
-    incluye: ['Entrada de grupo', 'Material didáctico', '[EXTRA OPCIONAL]'],
+    incluye: ['Entrada de grupo', 'Material didáctico', 'Souvenir de regalo'],
   },
 ];
 
