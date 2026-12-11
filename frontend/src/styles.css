@@ -33,7 +33,7 @@
   --color-pub-verde-3: #0e2a1f;
   --color-pub-texto: #4a6154;
   --color-pub-tinta-calida: #14261c;
-  --color-pub-coral-texto: #c2412d;
+  --color-pub-coral-texto: #9e3320;
   --color-pub-plan-amigos: #f08a6e;
   --color-pub-plan-colegios: #6fd6a8;
   --color-pub-neutro: #e8eeea;
@@ -49,7 +49,7 @@
   --color-per-linea: #e8eeea;
   --color-per-tinta: #16231d;
   --color-per-suave: #46574e;
-  --color-per-tenue: #5d6f66;
+  --color-per-tenue: #55675e;
   --color-per-menu: #0e2a1f;
   --color-per-menu-activo: #1f5a43;
   --color-per-menu-texto: #b9d0c1;
@@ -58,7 +58,7 @@
   --color-per-acento: #0e6b47;
   --color-per-superficie: #e8eeea;
   --color-per-fila-hover: #f1f6f3;
-  --color-per-control: #c9d5ce;
+  --color-per-control: #7f9288;
 
   /* Estados */
   --color-estado-activo: #0b6b45;
@@ -103,7 +103,7 @@
   --color-arcilla-50: #fbf0ec;
   --color-arcilla-100: #f6ded6;
   --color-arcilla-200: #ebc1b3;
-  --color-arcilla-400: #d98063;
+  --color-arcilla-400: #ba5b3e;
   --color-arcilla-500: #c2674d;
   --color-arcilla-600: #ad513a;
   --color-arcilla-700: #8e3f2d;
@@ -165,7 +165,7 @@
   }
 
   .campo {
-    @apply w-full rounded-lg border border-per-control bg-per-tarjeta px-3.5 py-2.5 text-sm text-per-tinta placeholder:text-per-tenue focus:border-per-acento focus:ring-2 focus:ring-per-acento/30;
+    @apply w-full rounded-lg border border-per-control bg-per-tarjeta px-3.5 py-2.5 text-sm text-per-tinta placeholder:text-per-tenue focus:border-per-acento focus-visible:ring-2 focus-visible:ring-per-acento;
   }
 
   .seccion-titulo {

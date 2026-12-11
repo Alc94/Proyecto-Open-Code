@@ -51,12 +51,14 @@ Cambio exclusivamente de interfaz sobre la rama `feat/interfaz`. Punto de partid
 | `--color-pub-verde-3` | `#0e2a1f` | colina cercana, acacia y aves |
 | `--color-pub-texto` | `#4a6154` | texto secundario |
 | `--color-pub-tinta-calida` | `#14261c` | texto sobre ámbar y en el planificador |
-| `--color-pub-coral-texto` | `#c2412d` | «de cerca.» en cursiva |
+| `--color-pub-coral-texto` | `#9e3320` | «de cerca.» en cursiva |
 | `--color-pub-plan-amigos` | `#f08a6e` | tarjeta de «Con amigos» |
 | `--color-pub-plan-colegios` | `#6fd6a8` | tarjeta de «Colegios» |
 | `--color-pub-neutro` | `#e8eeea` | color de reserva por grupo |
 | `--color-pub-linea` | `#eee7d3` | separadores del bloque práctico |
 | `--color-pub-linea-pie` | `#e6dfca` | borde superior del pie |
+
+> Corrección de la tarea 5.3: `--color-pub-coral-texto` es `#9e3320` (no `#c2412d`) para cumplir 4,5:1 sobre `pub-cielo` (5,24:1) y sobre el sol si llegara a solaparse.
 
 **Tipografía y tamaños** (escritorio 1280; móvil con `clamp`)
 
@@ -96,7 +98,7 @@ Cambio exclusivamente de interfaz sobre la rama `feat/interfaz`. Punto de partid
 | `--color-per-linea` | `#e8eeea` | separadores de fila |
 | `--color-per-tinta` | `#16231d` | texto principal |
 | `--color-per-suave` | `#46574e` | texto secundario |
-| `--color-per-tenue` | `#5d6f66` | etiquetas y metadatos |
+| `--color-per-tenue` | `#55675e` | etiquetas y metadatos |
 | `--color-per-menu` | `#0e2a1f` | sidebar |
 | `--color-per-menu-activo` | `#1f5a43` | item activo |
 | `--color-per-menu-texto` | `#b9d0c1` | items inactivos |
@@ -105,7 +107,7 @@ Cambio exclusivamente de interfaz sobre la rama `feat/interfaz`. Punto de partid
 | `--color-per-acento` | `#0e6b47` | acento primario y botón principal |
 | `--color-per-superficie` | `#e8eeea` | avatar/inicial y fondo de segmentos |
 | `--color-per-fila-hover` | `#f1f6f3` | hover de fila de tabla |
-| `--color-per-control` | `#c9d5ce` | borde de control |
+| `--color-per-control` | `#7f9288` | borde de control |
 | `--color-estado-activo` | `#0b6b45` | texto Activo |
 | `--color-estado-activo-suave` | `#e1f3ea` | fondo Activo |
 | `--color-estado-activo-punto` | `#1f9d68` | punto Activo |
@@ -119,9 +121,11 @@ Cambio exclusivamente de interfaz sobre la rama `feat/interfaz`. Punto de partid
 | `--color-estado-observacion-suave` | `#def2f6` | fondo En observación |
 | `--color-estado-observacion-punto` | `#1893b0` | punto En observación |
 
+> Deriva corregida en la tarea 5.3: `--color-per-tenue` es `#55675e` y `--color-per-control` es `#7f9288`; los valores previos (`#5d6f66` y `#c9d5ce`) no alcanzaban el contraste exigido en sus usos reales.
+
 Radios: 8 px controles e items, 12 px tarjetas/paneles, 6 px pastillas, 999 px contadores. Sin sombras salvo hover de KPI (`0 8px 20px rgba(14,42,31,.08)`).
 
-**Tipografía y tamaños**: IBM Plex Sans 400/500/600/700. Marca 22 px 700; nav 14 px; eyebrow 13 px `#5d6f66`; H1 32 px 600 `-0.02em`; título de sección 17 px 600; KPI etiqueta 13 px con punto de 8 px, valor 40 px 600, sparkline de 30 px; tabla: cabecera 12 px `#5d6f66`, fila 15 px (nombre) y 14 px (especie), pastilla 12 px 600 4/10 px radio 6; botones 14 px; aviso flotante 14 px 600 sobre `#0e2a1f`, radio 10 px.
+**Tipografía y tamaños**: IBM Plex Sans 400/500/600/700. Marca 22 px 700; nav 14 px; eyebrow 13 px `#55675e`; H1 32 px 600 `-0.02em`; título de sección 17 px 600; KPI etiqueta 13 px con punto de 8 px, valor 40 px 600, sparkline de 30 px; tabla: cabecera 12 px `#55675e`, fila 15 px (nombre) y 14 px (especie), pastilla 12 px 600 4/10 px radio 6; botones 14 px; aviso flotante 14 px 600 sobre `#0e2a1f`, radio 10 px.
 
 **Contenido por pantalla**
 
@@ -177,7 +181,7 @@ En `@theme`: `--font-display: 'Bricolage Grotesque Variable'`, `--font-sans: 'Pl
 
 **D10. Formularios intocables en comportamiento.** Solo se cambian clases y la envoltura visual. Se conservan ids, `aria-required`, `aria-invalid`, `aria-describedby`, `errorId()`, `enfocarPrimerInvalido()`, `aria-busy` y la etiqueta derivada de `EnTratamiento`. Ningún control de borrado.
 
-**D11. Accesibilidad como criterio de aceptación.** Texto normal ≥ 4.5:1; foco visible con `outline` de 2 px y offset 2 (se elimina el `focus:outline-none` de `.campo`); `tablist`/`tabpanel` en planificador y Alimentación; `aria-expanded` en especies; objetivos táctiles ≥ 44 px en acciones de icono; placeholders con `text-per-tenue` (≈4.75:1 sobre `#f2f5f3`) y textos «(opcional)» con `text-per-suave`; `text-ambar-600` en 12 px se sustituye por `text-ambar-700` (≈5.2:1 sobre blanco). Se elimina `stone-*` y `red-*` de `core/formato.ts` y de las plantillas.
+**D11. Accesibilidad como criterio de aceptación.** Texto normal ≥ 4.5:1; foco visible con `outline` de 2 px y offset 2 (se elimina el `focus:outline-none` de `.campo`); `tablist`/`tabpanel` en planificador y Alimentación; `aria-expanded` en especies; objetivos táctiles ≥ 44 px en acciones de icono; placeholders con `text-per-tenue` (≈5,5:1 sobre `#f2f5f3`) y textos «(opcional)» con `text-per-suave`; `text-ambar-600` en 12 px se sustituye por `text-ambar-700` (≈5.2:1 sobre blanco). Se elimina `stone-*` y `red-*` de `core/formato.ts` y de las plantillas.
 
 **D12. Presupuestos de build.** No se escriben estilos de componente: todo va a `styles.css`, por lo que `anyComponentStyle` (4 kB warning / 8 kB error) no se toca. Se propone subir `initial.maximumWarning` de `500kB` a `600kB` y `maximumError` de `1MB` a `1.2MB` solo si la medición de la tarea 1.4 lo exige por los cuatro paquetes de fuentes y la mayor superficie de utilidades; valores concretos: warning `600kB`, error `1.2MB`. Si no se supera, se dejan como están.
 

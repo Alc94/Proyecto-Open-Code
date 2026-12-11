@@ -11,7 +11,7 @@ import { Icono } from '../icono/icono';
         <div class="min-w-0">
           <p class="font-medium text-estado-tratamiento">{{ titulo() }}</p>
           <p class="mt-1 text-sm leading-relaxed text-per-suave">{{ mensaje() }}</p>
-          <button type="button" class="mt-3 text-sm font-semibold text-estado-tratamiento underline underline-offset-4 hover:text-per-tinta" (click)="reintentar.emit()">
+          <button type="button" class="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-estado-tratamiento underline underline-offset-4 hover:text-per-tinta" (click)="reintentar.emit()">
             Reintentar
           </button>
         </div>

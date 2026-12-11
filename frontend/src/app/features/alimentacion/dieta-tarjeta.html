@@ -49,8 +49,12 @@
     </button>
   </div>
 
-  @if (expandida()) {
-    <div [id]="'lineas-dieta-' + dieta().id" class="border-t border-per-linea bg-per-fondo/60 p-5">
+  <div
+    [id]="'lineas-dieta-' + dieta().id"
+    [hidden]="!expandida()"
+    class="border-t border-per-linea bg-per-fondo/60 p-5"
+  >
+    @if (expandida()) {
       @if (detalle.isLoading()) {
         <div class="space-y-2" role="status" aria-label="Cargando líneas de la dieta">
           @for (hueco of [1, 2, 3]; track hueco) {
@@ -102,6 +106,6 @@
           </div>
         }
       }
-    </div>
-  }
+    }
+  </div>
 </article>
