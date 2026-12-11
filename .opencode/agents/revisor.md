@@ -1,7 +1,7 @@
 ---
 description: Revisa cambios del proyecto (correccion, seguridad, secretos, convenciones, accesibilidad) sin editar archivos. Usalo antes de dar por cerrada una funcionalidad.
 mode: subagent
-model: google/gemini-3.6-flash
+model: opencode/deepseek-v4.1-flash-free
 permissions:
   - action: edit
     resource: "*"
