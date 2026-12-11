@@ -20,6 +20,11 @@ export class ZooApi {
     return this.conUrl('/api/especies', filtros);
   }
 
+  /** URL base para crear animales con POST. */
+  animalesBase(): string {
+    return '/api/animales';
+  }
+
   animales(
     filtros: {
       estado?: string;

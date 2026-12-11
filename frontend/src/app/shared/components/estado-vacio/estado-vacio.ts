@@ -5,13 +5,13 @@ import { Icono, IconoNombre } from '../icono/icono';
   selector: 'app-estado-vacio',
   imports: [Icono],
   template: `
-    <div class="flex flex-col items-center justify-center rounded-lg border border-dashed border-bosque-300 bg-arena-50/70 px-6 py-12 text-center">
-      <span class="grid size-12 place-items-center rounded-full bg-bosque-100 text-bosque-600">
+    <div class="flex flex-col items-center justify-center rounded-lg border border-dashed border-per-borde bg-per-tarjeta px-6 py-12 text-center">
+      <span class="grid size-12 place-items-center rounded-full bg-per-superficie text-per-acento">
         <app-icono [nombre]="icono()" clase="size-6" />
       </span>
-      <p class="mt-4 font-display text-xl font-semibold text-bosque-950">{{ titulo() }}</p>
+      <p class="mt-4 font-display text-xl font-semibold text-per-tinta">{{ titulo() }}</p>
       @if (mensaje()) {
-        <p class="mt-1 max-w-sm text-sm leading-relaxed text-bosque-600">{{ mensaje() }}</p>
+        <p class="mt-1 max-w-sm text-sm leading-relaxed text-per-suave">{{ mensaje() }}</p>
       }
       <div class="mt-4">
         <ng-content />

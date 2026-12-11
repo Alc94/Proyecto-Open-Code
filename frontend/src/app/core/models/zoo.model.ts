@@ -165,3 +165,40 @@ export interface RegistroAlimentacion {
   kcalAportadas: number;
   coincideConDietaValidada: boolean;
 }
+
+/** Datos que acepta `POST /api/animales`. */
+export interface CrearAnimal {
+  nombre: string;
+  especieId: number;
+  sexo: string;
+  fechaNacimiento: string;
+  pesoKg: number;
+  recinto: string;
+  estado: string;
+  fotoUrl: string | null;
+}
+
+/** Datos que acepta `PUT /api/animales/{id}`: la especie se conserva en el servidor. */
+export interface ActualizarAnimal {
+  nombre: string;
+  sexo: string;
+  fechaNacimiento: string;
+  pesoKg: number;
+  recinto: string;
+  estado: string;
+  fotoUrl: string | null;
+}
+
+/** Errores por campo de un `ValidationProblemDetails` (claves PascalCase en el origen). */
+export type ErroresValidacion = Record<string, string[]>;
+
+/** Cuerpo de error de la API: ProblemDetails para 400 y JSON simple para 409/404. */
+export interface ProblemDetails {
+  type?: string;
+  title?: string;
+  status?: number;
+  detail?: string;
+  instance?: string;
+  errors?: ErroresValidacion;
+  traceId?: string;
+}

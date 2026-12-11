@@ -36,6 +36,20 @@ export class DietaTarjeta {
       : '',
   );
 
+  /** Color de la tarjeta segun el estado aprobado de la dieta. */
+  protected readonly claseEstado = computed(() => {
+    switch (this.dieta().estado) {
+      case 'Propuesta':
+        return 'dieta-tarjeta--propuesta';
+      case 'Validada':
+        return 'dieta-tarjeta--validada';
+      case 'Descartada':
+        return 'dieta-tarjeta--descartada';
+      default:
+        return '';
+    }
+  });
+
   constructor() {
     effect(() => {
       if (this.abrirInicial()) {

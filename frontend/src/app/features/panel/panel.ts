@@ -1,6 +1,6 @@
 import { httpResource } from '@angular/common/http';
 import { Component, computed, inject } from '@angular/core';
-import { DatePipe } from '@angular/common';
+import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ZooApi } from '../../core/api/zoo-api';
 import { Alerta, ResumenPanel } from '../../core/models/zoo.model';
@@ -11,18 +11,45 @@ import { EstadoEtiqueta } from '../../shared/components/estado-etiqueta/estado-e
 import { EstadoVacio } from '../../shared/components/estado-vacio/estado-vacio';
 import { Icono } from '../../shared/components/icono/icono';
 
-type Tono = 'neutro' | 'tratamiento' | 'alerta' | 'grave' | 'dieta';
+type Tono = 'activo' | 'tratamiento' | 'alerta' | 'dieta';
 
 interface TarjetaResumen {
   etiqueta: string;
   valor: number;
-  nota: string;
   tono: Tono;
+  enlace: string | null;
+  ancla: string | null;
+  queryParams: Record<string, string> | null;
+  /** Trazo fijo de 7 puntos: es decorativo y no representa una serie real. */
+  puntos: string;
 }
+
+const PUNTO: Record<Tono, string> = {
+  activo: 'bg-estado-activo-punto',
+  tratamiento: 'bg-estado-tratamiento-punto',
+  alerta: 'bg-estado-cuarentena-punto',
+  dieta: 'bg-estado-observacion-punto',
+};
+
+const TRAZO: Record<Tono, string> = {
+  activo: 'stroke-estado-activo-punto',
+  tratamiento: 'stroke-estado-tratamiento-punto',
+  alerta: 'stroke-estado-cuarentena-punto',
+  dieta: 'stroke-estado-observacion-punto',
+};
 
 @Component({
   selector: 'app-panel',
-  imports: [DatePipe, RouterLink, ErrorCarga, Esqueleto, EstadoEtiqueta, EstadoVacio, Icono],
+  imports: [
+    DatePipe,
+    NgTemplateOutlet,
+    RouterLink,
+    ErrorCarga,
+    Esqueleto,
+    EstadoEtiqueta,
+    EstadoVacio,
+    Icono,
+  ],
   templateUrl: './panel.html',
 })
 export class Panel {
@@ -40,30 +67,41 @@ export class Panel {
     const r = this.resumen.value()!;
 
     return [
-      { etiqueta: 'Animales', valor: r.totalAnimales, nota: 'en el censo', tono: 'neutro' },
+      {
+        etiqueta: 'Animales',
+        valor: r.totalAnimales,
+        tono: 'activo',
+        enlace: '/animales',
+        ancla: null,
+        queryParams: null,
+        puntos: '0,24 20,19 40,21 60,12 80,15 100,7 120,9',
+      },
       {
         etiqueta: 'En tratamiento',
         valor: r.animalesEnTratamiento,
-        nota: 'con seguimiento activo',
         tono: 'tratamiento',
+        enlace: '/animales',
+        ancla: null,
+        queryParams: { estado: 'EnTratamiento' },
+        puntos: '0,10 20,14 40,8 60,17 80,15 100,22 120,19',
       },
       {
         etiqueta: 'Alertas abiertas',
         valor: r.alertasAbiertas,
-        nota: 'pendientes de revisar',
         tono: 'alerta',
-      },
-      {
-        etiqueta: 'Alertas graves',
-        valor: r.alertasGravesAbiertas,
-        nota: 'prioridad alta o crítica',
-        tono: 'grave',
+        enlace: null,
+        ancla: '#alertas-panel',
+        queryParams: null,
+        puntos: '0,19 20,21 40,12 60,15 80,8 100,13 120,6',
       },
       {
         etiqueta: 'Dietas propuestas',
         valor: r.dietasEnPropuesta,
-        nota: 'pendientes de validar',
         tono: 'dieta',
+        enlace: '/alimentacion',
+        ancla: null,
+        queryParams: { estado: 'Propuesta' },
+        puntos: '0,17 20,17 40,13 60,19 80,10 100,12 120,9',
       },
     ];
   });
@@ -122,15 +160,11 @@ export class Panel {
     this.alertas.reload();
   }
 
-  protected claseValor(tono: Tono): string {
-    const color = {
-      neutro: 'text-bosque-900',
-      tratamiento: 'text-ambar-600',
-      alerta: 'text-arcilla-600',
-      grave: 'text-arcilla-700',
-      dieta: 'text-bosque-700',
-    }[tono];
+  protected clasePunto(tono: Tono): string {
+    return PUNTO[tono];
+  }
 
-    return `mt-2 font-display text-4xl font-semibold tabular-nums ${color}`;
+  protected claseTrazo(tono: Tono): string {
+    return TRAZO[tono];
   }
 }

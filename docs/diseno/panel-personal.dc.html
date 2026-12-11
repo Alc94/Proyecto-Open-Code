@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Zoo-Logic, panel del personal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.k{transition:border-color .2s ease,transform .2s ease;text-align:left;color:inherit}
+.k:hover{border-color:#0e6b47;transform:translateY(-3px);box-shadow:0 8px 20px rgba(14,42,31,0.08)}
+.fila{transition:background .15s ease;cursor:pointer;text-align:left;color:inherit;width:100%}
+.fila:hover{background:#f1f6f3}
+.seg:hover{color:#0e2a1f}
+.sb{transition:background .15s ease,color .15s ease;text-align:left;cursor:pointer}
+.sb:hover{background:#17402f;color:#fff}
+.mov{transition:opacity .25s ease}
+</style>
+</helmet>
+<div style="position:relative;background:#f2f5f3;color:#16231d;font-family:'IBM Plex Sans',system-ui,sans-serif;min-height:900px;display:flex;flex-wrap:wrap">
+
+  <div style="flex:0 0 224px;padding:24px 14px;box-sizing:border-box;background:#0e2a1f;border-right:0;display:flex;flex-direction:column;gap:4px;min-width:0">
+    <span style="font-weight:700;font-size:22px;margin:0 12px 24px">Zoo-Logic</span>
+    <sc-for list="{{nav}}" as="n" hint-placeholder-count="4">
+      <button class="sb" onClick="{{ n.pick }}" style="background:{{n.bg}};color:{{n.fg}};border:0;padding:11px 12px;border-radius:8px;font-weight:{{n.peso}};font-size:14px">{{n.label}}</button>
+    </sc-for>
+    <a href="Main.dc.html" style="margin-top:auto;color:#5d6f66;font-size:13px;padding:12px">Ver web pública</a>
+  </div>
+
+  <div style="flex:999 1 560px;min-width:0;padding:24px 32px;box-sizing:border-box">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px">
+      <div>
+        <div style="font-size:13px;color:#5d6f66">Zona del personal</div>
+        <div style="font-weight:600;font-size:32px;letter-spacing:-0.02em;margin-top:2px">{{titulo}}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="background:#ffffff;border:1px solid #dde5e0;border-radius:8px;padding:10px 14px;font-size:14px;color:#5d6f66;min-width:200px">Buscar animal <span style="float:right;border:1px solid #c9d5ce;color:#46574e;border-radius:4px;padding:0 6px;font-size:12px">Ctrl K</span></div>
+        <div style="width:38px;height:38px;border-radius:8px;background:#0e6b47;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px">DV</div>
+      </div>
+    </div>
+
+    <sc-if value="{{esPanel}}" hint-placeholder-val="{{ true }}">
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:26px">
+        <sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+          <button class="k" onClick="{{ k.pick }}" style="background:#ffffff;border:1px solid #dde5e0;border-radius:12px;padding:18px;cursor:pointer"><div style="font-size:13px;color:#5d6f66"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:{{k.color}};margin-right:8px"></span>{{k.label}}</div><div style="font-weight:600;font-size:40px;line-height:1.15;margin:6px 0 4px">{{k.valor}}</div><svg width="100%" height="30" viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><polyline points="{{k.pts}}" fill="none" stroke="{{k.color}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:24px">
+        <div style="flex:3 1 400px;min-width:0">
+          <div style="font-weight:600;font-size:17px;margin-bottom:12px">Requieren atención</div>
+          <div style="background:#ffffff;border:1px solid #dde5e0;border-radius:12px;overflow:hidden">
+            <sc-for list="{{atencion}}" as="a" hint-placeholder-count="3">
+              <button class="fila" onClick="{{ a.abrir }}" style="display:flex;align-items:center;padding:12px 18px;border:0;border-bottom:1px solid #e8eeea;background:transparent">
+                <span style="flex:2;display:flex;align-items:center;gap:12px;min-width:0"><span style="width:32px;height:32px;border-radius:8px;background:#e8eeea;color:{{a.color}};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px">{{a.inicial}}</span><span style="font-weight:500;font-size:15px">{{a.nombre}}</span></span>
+                <span style="flex:2;font-size:14px;color:#46574e">{{a.especie}}</span>
+                <span style="flex:1.4"><span style="display:inline-block;background:{{a.suave}};color:{{a.color}};font-size:12px;font-weight:600;padding:4px 10px;border-radius:6px">{{a.estado}}</span></span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="flex:2 1 300px;min-width:0">
+          <div style="font-weight:600;font-size:17px;margin-bottom:12px">Alertas abiertas</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{alertas}}" as="al" hint-placeholder-count="3">
+              <div class="mov" style="background:#ffffff;border:1px solid #dde5e0;border-radius:12px;padding:16px;opacity:{{al.opacidad}}">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span style="width:8px;height:8px;border-radius:50%;background:{{al.color}}"></span><span style="font-size:12px;color:#5d6f66">{{al.nivel}} · IA simulada</span></div>
+                <div style="font-size:14px;line-height:1.5;margin-bottom:14px">{{al.texto}}</div>
+                <button onClick="{{ al.alternar }}" style="background:{{al.bg}};color:{{al.fg}};border:1px solid {{al.borde}};font-size:13px;font-weight:600;padding:8px 14px;border-radius:8px">{{al.boton}}</button>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{esAnimales}}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-wrap:wrap;gap:24px">
+        <div style="flex:3 1 420px;min-width:0">
+          <div style="display:flex;flex-wrap:wrap;background:#e8eeea;border:1px solid #dde5e0;border-radius:8px;padding:3px;margin-bottom:14px;width:fit-content;max-width:100%">
+            <sc-for list="{{chips}}" as="c" hint-placeholder-count="5">
+              <button class="seg" onClick="{{ c.pick }}" style="background:{{c.bg}};color:{{c.fg}};border:0;font-size:13px;font-weight:500;padding:7px 12px;border-radius:6px">{{c.label}}</button>
+            </sc-for>
+          </div>
+          <div style="background:#ffffff;border:1px solid #dde5e0;border-radius:12px;overflow:hidden">
+            <div style="display:flex;padding:11px 18px;font-size:12px;color:#5d6f66;border-bottom:1px solid #dde5e0"><span style="flex:2">Animal</span><span style="flex:2">Especie</span><span style="flex:1.4">Estado</span></div>
+            <sc-for list="{{animales}}" as="a" hint-placeholder-count="5">
+              <button class="fila" onClick="{{ a.abrir }}" style="display:flex;align-items:center;padding:12px 18px;border:0;border-bottom:1px solid #e8eeea;background:{{a.fondo}}">
+                <span style="flex:2;display:flex;align-items:center;gap:12px;min-width:0"><span style="width:32px;height:32px;border-radius:8px;background:#e8eeea;color:{{a.color}};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px">{{a.inicial}}</span><span style="font-weight:500;font-size:15px">{{a.nombre}}</span></span>
+                <span style="flex:2;font-size:14px;color:#46574e">{{a.especie}}</span>
+                <span style="flex:1.4"><span style="display:inline-block;background:{{a.suave}};color:{{a.color}};font-size:12px;font-weight:600;padding:4px 10px;border-radius:6px">{{a.estado}}</span></span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="flex:2 1 300px;min-width:0">
+          <sc-if value="{{hayDetalle}}" hint-placeholder-val="{{ true }}">
+            <div class="mov" style="background:#ffffff;border:1px solid #0e6b47;border-radius:12px;padding:22px">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+                <div style="display:flex;align-items:center;gap:12px"><div style="width:48px;height:48px;border-radius:10px;background:#e8eeea;color:{{d.color}};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:24px">{{d.inicial}}</div><div><div style="font-weight:600;font-size:18px">{{d.nombre}}</div><div style="font-size:13px;color:#5d6f66">{{d.especie}}</div></div></div>
+                <button onClick="{{ cerrar }}" aria-label="Cerrar ficha" style="background:transparent;border:1px solid #c9d5ce;color:#46574e;border-radius:6px;padding:4px 9px;font-size:13px">Cerrar</button>
+              </div>
+              <span style="display:inline-block;background:{{d.suave}};color:{{d.color}};font-size:12px;font-weight:600;padding:4px 10px;border-radius:6px;margin-bottom:16px">{{d.estado}}</span>
+              <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px">
+                <div style="background:#f2f5f3;border-radius:8px;padding:12px"><div style="font-size:12px;color:#5d6f66">Última revisión</div><div style="font-size:14px;font-weight:500;margin-top:3px">{{d.revision}}</div></div>
+                <div style="background:#f2f5f3;border-radius:8px;padding:12px"><div style="font-size:12px;color:#5d6f66">Dieta</div><div style="font-size:14px;font-weight:500;margin-top:3px">{{d.dieta}}</div></div>
+              </div>
+              <div style="display:flex;gap:10px"><button style="flex:1;background:#0e6b47;color:#fff;border:0;border-radius:8px;padding:10px;font-size:14px;font-weight:600">Editar datos</button><button style="flex:1;background:transparent;color:#16231d;border:1px solid #c9d5ce;border-radius:8px;padding:10px;font-size:14px;font-weight:500">Nueva consulta</button></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{sinDetalle}}" hint-placeholder-val="{{ false }}">
+            <div style="border:1px dashed #b7c5bd;border-radius:12px;padding:36px 22px;text-align:center;color:#5d6f66;font-size:14px;line-height:1.5">Selecciona un animal de la lista para ver su ficha y acciones.</div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{esAlimentacion}}" hint-placeholder-val="{{ false }}">
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+        <sc-for list="{{dietas}}" as="di" hint-placeholder-count="3">
+          <div style="background:#ffffff;border:1px solid #dde5e0;border-radius:12px;padding:20px">
+            <span style="display:inline-block;background:{{di.suave}};color:{{di.color}};font-size:12px;font-weight:600;padding:4px 10px;border-radius:6px;margin-bottom:14px">{{di.estado}}</span>
+            <div style="font-weight:600;font-size:17px;margin-bottom:6px">{{di.nombre}}</div>
+            <div style="font-size:14px;line-height:1.5;color:#46574e;margin-bottom:18px">{{di.detalle}}</div>
+            <button onClick="{{ di.alternar }}" style="background:{{di.bg}};color:{{di.fg}};border:1px solid {{di.borde}};font-size:13px;font-weight:600;padding:9px 16px;border-radius:8px">{{di.boton}}</button>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{esAlertas}}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:10px;max-width:760px">
+        <sc-for list="{{alertas}}" as="al" hint-placeholder-count="3">
+          <div class="mov" style="background:#ffffff;border:1px solid #dde5e0;border-radius:12px;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:16px;opacity:{{al.opacidad}}">
+            <span style="width:10px;height:10px;border-radius:50%;background:{{al.color}}"></span>
+            <div style="flex:1 1 260px;min-width:0"><div style="font-size:12px;color:#5d6f66;margin-bottom:4px">{{al.nivel}} · IA simulada</div><div style="font-size:15px;line-height:1.45">{{al.texto}}</div></div>
+            <button onClick="{{ al.alternar }}" style="background:{{al.bg}};color:{{al.fg}};border:1px solid {{al.borde}};font-size:13px;font-weight:600;padding:9px 16px;border-radius:8px">{{al.boton}}</button>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{hayAviso}}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;right:28px;bottom:28px;background:#0e2a1f;color:#fff;font-size:14px;font-weight:600;padding:13px 20px;border-radius:10px">{{aviso}}</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  avisar(t) {
+    this.setState({ aviso: t });
+    setTimeout(() => this.setState({ aviso: '' }), 2400);
+  }
+  renderVals() {
+    const vista = this.state.vista || 'panel';
+    const filtro = this.state.filtro || 'Todos';
+    const res = this.state.resueltas || {};
+    const sel = this.state.sel || null;
+    const dv = this.state.dietaOk || {};
+    const ir = (v, extra) => () => this.setState({ vista: v, ...(extra || {}) });
+    const colores = { 'Activo': '#0b6b45', 'En tratamiento': '#b23a22', 'Cuarentena': '#8a5a06', 'En observación': '#0b6377' };
+    const puntos = { 'Activo': '#1f9d68', 'En tratamiento': '#d9532f', 'Cuarentena': '#d99a1c', 'En observación': '#1893b0' };
+    const suaves = { 'Activo': '#e1f3ea', 'En tratamiento': '#fbe6e0', 'Cuarentena': '#fcefd2', 'En observación': '#def2f6' };
+    const titulos = { panel: 'Resumen del día', animales: 'Animales', alimentacion: 'Alimentación', alertas: 'Alertas' };
+    const nav = [['panel', 'Panel'], ['animales', 'Animales'], ['alimentacion', 'Alimentación'], ['alertas', 'Alertas']].map(([id, l]) => ({
+      label: l, bg: vista === id ? '#1f5a43' : 'transparent', fg: vista === id ? '#ffffff' : '#b9d0c1', peso: vista === id ? '600' : '500', pick: ir(id)
+    }));
+    const todos = [
+      { nombre: 'Kibo', especie: 'León africano', estado: 'Activo', revision: 'Hace 2 días', dieta: 'Carnívoros grandes' },
+      { nombre: 'Tana', especie: 'Jirafa reticulada', estado: 'En tratamiento', revision: 'Ayer', dieta: 'Herbívoros de sabana' },
+      { nombre: 'Rumi', especie: 'Pingüino de Humboldt', estado: 'En observación', revision: 'Hace 4 días', dieta: 'Aves marinas' },
+      { nombre: 'Aitana', especie: 'Lobo ibérico', estado: 'Cuarentena', revision: 'Hoy', dieta: 'Carnívoros medianos' },
+      { nombre: 'Bruno', especie: 'Oso pardo', estado: 'Activo', revision: 'Hace 1 semana', dieta: 'Omnívoros' }
+    ];
+    const fila = (a) => ({ ...a, inicial: a.nombre[0], color: colores[a.estado], suave: suaves[a.estado], fondo: sel === a.nombre ? '#e6f1ea' : 'transparent', abrir: () => this.setState({ vista: 'animales', sel: a.nombre }) });
+    const chips = ['Todos', 'Activo', 'En tratamiento', 'Cuarentena', 'En observación'].map((e) => ({
+      label: e, bg: e === filtro ? '#ffffff' : 'transparent', fg: e === filtro ? '#0e2a1f' : '#5d6f66', pick: () => this.setState({ filtro: e })
+    }));
+    const animales = todos.filter((a) => filtro === 'Todos' || a.estado === filtro).map(fila);
+    const atencion = todos.filter((a) => a.estado !== 'Activo').map(fila);
+    const found = todos.find((a) => a.nombre === sel);
+    const base = [
+      { id: 'a1', nivel: 'Prioridad media', color: '#d99a1c', texto: 'Tana: el tratamiento activo termina mañana. Revisar si se cierra.' },
+      { id: 'a2', nivel: 'Prioridad alta', color: '#d9532f', texto: 'Rumi: el peso queda por debajo del rango de su especie.' },
+      { id: 'a3', nivel: 'Prioridad baja', color: '#1893b0', texto: 'Aitana: revisión de cuarentena pendiente esta semana.' }
+    ];
+    const alertas = base.map((a) => {
+      const hecha = !!res[a.id];
+      return {
+        nivel: a.nivel, color: a.color, texto: a.texto,
+        opacidad: hecha ? '0.5' : '1',
+        boton: hecha ? 'Resuelta, deshacer' : 'Marcar como resuelta',
+        bg: hecha ? 'transparent' : '#0e6b47', fg: hecha ? '#46574e' : '#ffffff', borde: hecha ? '#c9d5ce' : '#0e6b47',
+        alternar: () => { this.setState({ resueltas: { ...res, [a.id]: !hecha } }); if (!hecha) this.avisar('Alerta marcada como resuelta'); }
+      };
+    });
+    const abiertas = base.filter((a) => !res[a.id]).length;
+    const dietasBase = [
+      { id: 'd1', nombre: 'Carnívoros grandes', detalle: 'Propuesta generada para felinos y grandes depredadores.' },
+      { id: 'd2', nombre: 'Herbívoros de sabana', detalle: 'Propuesta generada para jirafas y otros herbívoros.' },
+      { id: 'd3', nombre: 'Aves marinas', detalle: 'Propuesta generada para pingüinos y aves de costa.' }
+    ];
+    const dietas = dietasBase.map((d) => {
+      const ok = !!dv[d.id];
+      return {
+        nombre: d.nombre, detalle: d.detalle,
+        estado: ok ? 'Validada' : 'Propuesta', color: ok ? '#0b6b45' : '#8a5a06', suave: ok ? '#e1f3ea' : '#fcefd2',
+        boton: ok ? 'Revocar validación' : 'Validar dieta',
+        bg: ok ? 'transparent' : '#0e6b47', fg: ok ? '#46574e' : '#ffffff', borde: ok ? '#c9d5ce' : '#0e6b47',
+        alternar: () => { this.setState({ dietaOk: { ...dv, [d.id]: !ok } }); if (!ok) this.avisar('Dieta validada por veterinaria'); }
+      };
+    });
+    const kpis = [
+      { label: 'Animales', valor: '20', color: '#1f9d68', pts: '0,24 20,19 40,21 60,12 80,15 100,7 120,9', pick: ir('animales', { filtro: 'Todos' }) },
+      { label: 'En tratamiento', valor: '4', color: '#d9532f', pts: '0,10 20,14 40,8 60,17 80,15 100,22 120,19', pick: ir('animales', { filtro: 'En tratamiento' }) },
+      { label: 'Alertas abiertas', valor: String(abiertas), color: '#d99a1c', pts: '0,19 20,21 40,12 60,15 80,8 100,13 120,6', pick: ir('alertas') },
+      { label: 'Dietas activas', valor: '6', color: '#1893b0', pts: '0,17 20,17 40,13 60,19 80,10 100,12 120,9', pick: ir('alimentacion') }
+    ];
+    return {
+      nav, titulo: titulos[vista], kpis, atencion, animales, chips, alertas, dietas,
+      esPanel: vista === 'panel', esAnimales: vista === 'animales', esAlimentacion: vista === 'alimentacion', esAlertas: vista === 'alertas',
+      hayDetalle: !!found, sinDetalle: !found, d: found ? fila(found) : {}, cerrar: () => this.setState({ sel: null }),
+      hayAviso: !!this.state.aviso, aviso: this.state.aviso || ''
+    };
+  }
+}
+</script>
+</body>
+</html>

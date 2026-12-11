@@ -17,10 +17,12 @@ export type IconoNombre =
   | 'tratamiento'
   | 'mas'
   | 'menos'
+  | 'editar'
   | 'reloj'
   | 'comprobado'
   | 'cerrar'
-  | 'comida';
+  | 'comida'
+  | 'entrada';
 
 @Component({
   selector: 'app-icono',
@@ -106,6 +108,10 @@ export type IconoNombre =
         @case ('menos') {
           <path d="M5 12h14" />
         }
+        @case ('editar') {
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+        }
         @case ('reloj') {
           <circle cx="12" cy="12" r="10" />
           <path d="M12 6v6l4 2" />
@@ -120,6 +126,10 @@ export type IconoNombre =
           <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
           <path d="M7 2v20" />
           <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+        }
+        @case ('entrada') {
+          <path d="M3 9a2 2 0 0 0 0 6v3h18v-3a2 2 0 0 0 0-6V6H3z" />
+          <path d="M13 6v12" stroke-dasharray="2 3" />
         }
       }
     </svg>

@@ -23,6 +23,18 @@ export const routes: Routes = [
         loadComponent: () => import('./features/animales/animales').then((m) => m.Animales),
       },
       {
+        path: 'animales/nuevo',
+        title: 'Nuevo animal · Zoo-Logic',
+        loadComponent: () =>
+          import('./features/animal-alta/animal-alta').then((m) => m.AnimalAlta),
+      },
+      {
+        path: 'animales/:id/editar',
+        title: 'Editar animal · Zoo-Logic',
+        loadComponent: () =>
+          import('./features/animal-edicion/animal-edicion').then((m) => m.AnimalEdicion),
+      },
+      {
         path: 'animales/:id',
         title: 'Ficha de animal · Zoo-Logic',
         loadComponent: () =>

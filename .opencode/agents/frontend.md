@@ -15,3 +15,5 @@ Eres el agente de frontend de Zoo-Logic IA. Trabajas solo en `frontend/` y sigue
 - Termina siempre ejecutando `npm run build`.
 - No toques `backend/`. Si necesitas un endpoint nuevo, describelo en el informe.
 - Informe final: maximo 150 palabras y lista de archivos cambiados.
+
+- Implementa solo las tareas `[frontend]` del cambio activo en `openspec/changes/`, y marca cada una como completada al terminar.

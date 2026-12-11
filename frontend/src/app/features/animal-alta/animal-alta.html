@@ -1,0 +1,24 @@
+<div class="pagina">
+  <nav aria-label="Migas de pan" class="text-sm text-per-tenue">
+    <ol class="flex flex-wrap items-center gap-2">
+      <li>
+        <a routerLink="/animales" class="font-medium transition-colors hover:text-per-tinta motion-reduce:transition-none">
+          Animales
+        </a>
+      </li>
+      <li aria-hidden="true" class="text-per-control">/</li>
+      <li aria-current="page" class="font-medium text-per-tinta">Nuevo animal</li>
+    </ol>
+  </nav>
+
+  <header class="mt-4">
+    <p class="text-[13px] text-per-tenue">Censo del zoo</p>
+    <h1 class="titulo-pagina mt-1">Nuevo animal</h1>
+    <p class="subtitulo-pagina">
+      Registra un ejemplar nuevo en el censo. Después podrás corregir sus datos desde su ficha;
+      los animales no se eliminan.
+    </p>
+  </header>
+
+  <app-animal-formulario modo="alta" class="mt-6 block" />
+</div>

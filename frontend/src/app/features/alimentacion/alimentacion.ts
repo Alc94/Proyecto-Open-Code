@@ -12,6 +12,8 @@ import { DietaTarjeta } from './dieta-tarjeta';
 
 type Pestana = 'dietas' | 'alimentos';
 
+const PESTANAS: readonly Pestana[] = ['dietas', 'alimentos'];
+
 @Component({
   selector: 'app-alimentacion',
   imports: [DecimalPipe, ErrorCarga, Esqueleto, EstadoVacio, Icono, DietaTarjeta],
@@ -113,19 +115,45 @@ export class Alimentacion {
     this.categoria.set('');
   }
 
-  protected clasePestana(pestana: Pestana): string {
-    const base = 'inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-sm font-medium transition-colors';
-    const activa =
-      pestana === this.pestana()
-        ? 'bg-bosque-800 text-white'
-        : 'text-bosque-700 hover:bg-bosque-100';
+  protected readonly pestanas = PESTANAS;
+  protected readonly textoPestana: Record<Pestana, string> = {
+    dietas: 'Dietas',
+    alimentos: 'Alimentos',
+  };
 
-    return `${base} ${activa}`;
+  /** Navegacion por teclado del tablist: flechas y Home/End (patron ARIA). */
+  protected navegarPestanas(evento: KeyboardEvent): void {
+    const actual = PESTANAS.indexOf(this.pestana());
+    let destino: number | null = null;
+
+    switch (evento.key) {
+      case 'ArrowRight':
+        destino = (actual + 1) % PESTANAS.length;
+        break;
+      case 'ArrowLeft':
+        destino = (actual - 1 + PESTANAS.length) % PESTANAS.length;
+        break;
+      case 'Home':
+        destino = 0;
+        break;
+      case 'End':
+        destino = PESTANAS.length - 1;
+        break;
+      default:
+        return;
+    }
+
+    evento.preventDefault();
+    const nueva = PESTANAS[destino];
+    this.pestana.set(nueva);
+    document.getElementById(`pestana-${nueva}`)?.focus();
   }
 
-  protected claseContador(pestana: Pestana): string {
-    return pestana === this.pestana()
-      ? 'rounded-full bg-white/15 px-2 py-0.5 text-xs text-white'
-      : 'rounded-full bg-bosque-100 px-2 py-0.5 text-xs text-bosque-700';
+  protected contadorPestana(pestana: Pestana): number | null {
+    if (pestana === 'dietas') {
+      return this.dietas.hasValue() ? this.dietas.value()!.length : null;
+    }
+
+    return this.alimentos.hasValue() ? this.alimentos.value()!.length : null;
   }
 }
