@@ -29,6 +29,19 @@ export interface Alerta {
   destacada: boolean;
 }
 
+/** Datos que acepta `POST /api/alertas/analizar`; sin `animalId` analiza todo el censo. */
+export interface AnalizarAlertas {
+  animalId?: number;
+}
+
+/** Resultado de `POST /api/alertas/analizar` con IA simulada. */
+export interface ResultadoAnalisisAlertas {
+  animalesAnalizados: number;
+  alertasGeneradas: number;
+  alertasOmitidas: number;
+  alertas: Alerta[];
+}
+
 export interface AnimalLista {
   id: number;
   nombre: string;
@@ -164,6 +177,17 @@ export interface RegistroAlimentacion {
   consumido: number;
   kcalAportadas: number;
   coincideConDietaValidada: boolean;
+}
+
+/** Datos que acepta `POST /api/dietas/generar`. */
+export interface GenerarDieta {
+  animalId: number;
+}
+
+/** Respuesta de `POST /api/dietas/generar`: dieta en estado Propuesta y su explicación. */
+export interface DietaGenerada {
+  dieta: Dieta;
+  motivo: string;
 }
 
 /** Datos que acepta `POST /api/animales`. */

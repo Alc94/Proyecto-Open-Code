@@ -80,7 +80,17 @@
         </div>
 
         <div class="flex flex-wrap gap-2 lg:justify-end">
-          <a [routerLink]="['/animales', animal.id, 'editar']" class="boton-primario">
+          <button
+            type="button"
+            class="boton-primario disabled:opacity-70"
+            [disabled]="generandoDieta()"
+            [attr.aria-busy]="generandoDieta()"
+            (click)="generarPropuestaDieta()"
+          >
+            <app-icono nombre="alimentacion" clase="size-4" />
+            {{ generandoDieta() ? 'Generando propuesta…' : 'Generar propuesta de dieta (IA simulada)' }}
+          </button>
+          <a [routerLink]="['/animales', animal.id, 'editar']" class="boton-secundario">
             <app-icono nombre="editar" clase="size-4" />
             Editar datos
           </a>
@@ -95,6 +105,123 @@
         </div>
       </div>
     </header>
+
+    @if (generandoDieta() || errorDieta() || dietaGenerada()) {
+      <section class="tarjeta-per mt-5 p-5 sm:p-6" aria-labelledby="titulo-propuesta-dieta">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-per-linea pb-3">
+          <div>
+            <h2 id="titulo-propuesta-dieta" class="seccion-titulo">
+              Propuesta de dieta · IA simulada
+            </h2>
+            <p class="mt-1 max-w-2xl text-sm text-per-suave">
+              Reglas locales sobre el tipo de dieta y el grupo de la especie. La propuesta no se
+              aplica a la alimentación del animal.
+            </p>
+          </div>
+          @if (dietaGenerada(); as propuesta) {
+            <app-estado-etiqueta tipo="dieta" [valor]="propuesta.dieta.estado" />
+          }
+        </div>
+
+        <div>
+          @if (generandoDieta()) {
+            <div class="mt-4" role="status" aria-live="polite">
+              <p class="text-sm font-medium text-per-suave">Generando propuesta…</p>
+              <div class="mt-2 space-y-3" aria-hidden="true">
+                <app-esqueleto clase="h-10" />
+                <app-esqueleto clase="h-28" />
+              </div>
+            </div>
+          } @else if (errorDieta()) {
+            <div class="mt-4">
+              <app-error-carga
+                titulo="No se pudo generar la propuesta"
+                [mensaje]="errorDieta()"
+                (reintentar)="generarPropuestaDieta()"
+              />
+            </div>
+          } @else if (dietaGenerada(); as propuesta) {
+            <div class="mt-4 flex flex-wrap items-center gap-2">
+              <h3 class="text-[17px] font-semibold text-per-tinta">{{ propuesta.dieta.nombre }}</h3>
+              <span class="rounded-md bg-per-superficie px-2 py-0.5 text-xs font-medium text-per-suave">
+                Origen: {{ propuesta.dieta.origen }}
+              </span>
+            </div>
+            <p class="mt-1 text-sm text-per-suave">
+              {{ propuesta.dieta.especieNombreComun }} ·
+              {{ propuesta.dieta.numeroLineas }}
+              {{ propuesta.dieta.numeroLineas === 1 ? 'línea' : 'líneas' }} ·
+              {{ propuesta.dieta.kcalTotalesDia | number: '1.0-0' }} kcal al día
+            </p>
+
+            <div class="mt-4 overflow-x-auto rounded-lg border border-per-borde">
+              <table class="w-full min-w-[520px] border-collapse text-left">
+                <caption class="sr-only">
+                  Líneas de la propuesta de dieta para {{ animal.nombre }}
+                </caption>
+                <thead class="border-b border-per-borde text-per-tenue">
+                  <tr>
+                    <th scope="col" class="px-3 py-2.5 text-[12px] font-semibold uppercase tracking-[0.04em]">
+                      Alimento
+                    </th>
+                    <th scope="col" class="px-3 py-2.5 text-[12px] font-semibold uppercase tracking-[0.04em]">
+                      Cantidad
+                    </th>
+                    <th scope="col" class="px-3 py-2.5 text-[12px] font-semibold uppercase tracking-[0.04em]">
+                      Frecuencia
+                    </th>
+                    <th
+                      scope="col"
+                      class="px-3 py-2.5 text-right text-[12px] font-semibold uppercase tracking-[0.04em]"
+                    >
+                      kcal/día
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-per-linea">
+                  @for (linea of propuesta.dieta.lineas; track linea.id) {
+                    <tr class="transition-colors hover:bg-per-fila-hover motion-reduce:transition-none">
+                      <td class="px-3 py-2.5 text-sm font-medium text-per-tinta">
+                        {{ linea.alimentoNombre }}
+                      </td>
+                      <td class="whitespace-nowrap px-3 py-2.5 text-sm tabular-nums text-per-suave">
+                        {{ linea.cantidadKgDia | number: '1.0-3' }} kg
+                      </td>
+                      <td class="px-3 py-2.5 text-sm text-per-suave">{{ linea.frecuencia }}</td>
+                      <td class="whitespace-nowrap px-3 py-2.5 text-right text-sm tabular-nums text-per-suave">
+                        {{ linea.kcalDia | number: '1.0-0' }}
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+                <tfoot>
+                  <tr class="border-t border-per-borde">
+                    <td colspan="3" class="px-3 py-2.5 text-sm font-semibold text-per-tinta">
+                      Total diario
+                    </td>
+                    <td class="whitespace-nowrap px-3 py-2.5 text-right text-sm font-semibold tabular-nums text-per-tinta">
+                      {{ propuesta.dieta.kcalTotalesDia | number: '1.0-0' }} kcal
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+
+            <p class="mt-4 rounded-lg border border-per-linea bg-per-fondo px-4 py-3 text-sm leading-relaxed text-per-suave">
+              <span class="font-medium text-per-tinta">Por qué esta propuesta: </span>
+              {{ propuesta.motivo }}
+            </p>
+
+            <p
+              class="mt-3 flex items-start gap-2 rounded-lg border border-ambar-200 bg-ambar-100/60 px-3 py-2 text-xs leading-relaxed text-ambar-900"
+            >
+              <app-icono nombre="alerta" clase="mt-0.5 size-4" />
+              <span>Pendiente de validación veterinaria; no se aplica automáticamente.</span>
+            </p>
+          }
+        </div>
+      </section>
+    }
 
     @if (mensajeExito(); as mensaje) {
       <div

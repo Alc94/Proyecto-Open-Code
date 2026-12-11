@@ -231,6 +231,25 @@ public static class VeterinariaEndpoints
             .ProducesProblem(StatusCodes.Status409Conflict)
             .WithTags("Veterinaria");
 
+        app.MapPost("/api/alertas/analizar", async Task<Ok<AnalisisAlertasResponse>> (
+                AnalizarAlertasRequest request,
+                IReglasAlertasService service,
+                CancellationToken cancellationToken) =>
+            {
+                var resultado = await service.AnalizarAsync(request, cancellationToken);
+                return TypedResults.Ok(resultado);
+            })
+            .WithName("AnalizarAlertas")
+            .WithSummary("Analiza el censo con IA simulada")
+            .WithDescription(
+                "Aplica reglas locales deterministas de estado, peso, consumo, temperatura y tratamiento. " +
+                "Guarda las alertas nuevas con Origen \"IA simulada\" y no duplica las abiertas del mismo " +
+                "animal y tipo. Sin animalId analiza todo el censo; responde 404 si el animal no existe.")
+            .Produces<AnalisisAlertasResponse>(StatusCodes.Status200OK)
+            .ProducesValidationProblem()
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .WithTags("Veterinaria");
+
         return app;
     }
 

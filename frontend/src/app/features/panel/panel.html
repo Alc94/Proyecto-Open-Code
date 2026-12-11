@@ -7,10 +7,22 @@
       <h1 class="titulo-pagina mt-1">La ronda de hoy</h1>
       <p class="subtitulo-pagina">{{ mensajeResumen() }}</p>
     </div>
-    <button type="button" class="boton-secundario" (click)="actualizar()">
-      <app-icono nombre="reloj" clase="size-4" />
-      Actualizar
-    </button>
+    <div class="flex flex-wrap gap-2">
+      <button
+        type="button"
+        class="boton-primario disabled:opacity-70"
+        [disabled]="analizando()"
+        [attr.aria-busy]="analizando()"
+        (click)="analizarAlertas()"
+      >
+        <app-icono nombre="alerta" clase="size-4" />
+        {{ analizando() ? 'Analizando…' : 'Analizar alertas' }}
+      </button>
+      <button type="button" class="boton-secundario" (click)="actualizar()">
+        <app-icono nombre="reloj" clase="size-4" />
+        Actualizar
+      </button>
+    </div>
   </header>
 
   <ng-template #contenidoKpi let-t>
@@ -32,6 +44,129 @@
       />
     </svg>
   </ng-template>
+
+  @if (analizando() || errorAnalisis() || resultadoAnalisis()) {
+    <section class="tarjeta-per mt-8 p-5 sm:p-6" aria-labelledby="titulo-analisis">
+      <div class="border-b border-per-linea pb-3">
+        <h2 id="titulo-analisis" class="seccion-titulo">Análisis de alertas · IA simulada</h2>
+        <p class="mt-1 max-w-2xl text-sm text-per-suave">
+          Reglas locales sobre estado, peso, consumo, temperatura y tratamiento de todos los
+          animales. El resultado no sustituye la valoración veterinaria.
+        </p>
+      </div>
+
+      <div>
+        @if (analizando()) {
+          <div class="mt-4" role="status" aria-live="polite">
+            <p class="text-sm font-medium text-per-suave">Analizando alertas…</p>
+            <div class="mt-2 space-y-2" aria-hidden="true">
+              <app-esqueleto clase="h-16" />
+              <app-esqueleto clase="h-24" />
+            </div>
+          </div>
+        } @else if (errorAnalisis()) {
+          <div class="mt-4">
+            <app-error-carga
+              titulo="No se pudo completar el análisis"
+              [mensaje]="errorAnalisis()"
+              (reintentar)="analizarAlertas()"
+            />
+          </div>
+        } @else if (resultadoAnalisis(); as resultado) {
+          <dl class="mt-4 grid gap-3 sm:grid-cols-3">
+            <div class="rounded-lg border border-per-linea bg-per-fondo px-4 py-3">
+              <dt class="dato-etiqueta">Animales analizados</dt>
+              <dd class="mt-0.5 text-[24px] font-semibold leading-tight tabular-nums text-per-tinta">
+                {{ resultado.animalesAnalizados }}
+              </dd>
+            </div>
+            <div class="rounded-lg border border-per-linea bg-per-fondo px-4 py-3">
+              <dt class="dato-etiqueta">Alertas generadas</dt>
+              <dd class="mt-0.5 text-[24px] font-semibold leading-tight tabular-nums text-estado-activo">
+                {{ resultado.alertasGeneradas }}
+              </dd>
+            </div>
+            <div class="rounded-lg border border-per-linea bg-per-fondo px-4 py-3">
+              <dt class="dato-etiqueta">Alertas omitidas</dt>
+              <dd class="mt-0.5 text-[24px] font-semibold leading-tight tabular-nums text-per-tinta">
+                {{ resultado.alertasOmitidas }}
+              </dd>
+            </div>
+          </dl>
+
+          @if (resultado.alertas.length === 0) {
+            <p
+              class="mt-4 flex items-start gap-2 rounded-lg border border-bosque-200 bg-bosque-100 px-4 py-3 text-sm leading-relaxed text-bosque-800"
+            >
+              <app-icono nombre="comprobado" clase="mt-0.5 size-4 shrink-0" />
+              <span>
+                Ningún animal cumple las condiciones de las reglas: no hay alertas nuevas ni
+                condiciones pendientes de revisar.
+              </span>
+            </p>
+          } @else if (resultado.alertasGeneradas === 0) {
+            <p
+              class="mt-4 flex items-start gap-2 rounded-lg border border-bosque-200 bg-bosque-100 px-4 py-3 text-sm leading-relaxed text-bosque-800"
+            >
+              <app-icono nombre="comprobado" clase="mt-0.5 size-4 shrink-0" />
+              <span>
+                No se han generado alertas nuevas:
+                {{ resultado.alertasOmitidas }}
+                {{ resultado.alertasOmitidas === 1 ? 'condición detectada ya tenía' : 'condiciones detectadas ya tenían' }}
+                una alerta abierta del mismo tipo. Puedes revisarlas en «Alertas abiertas».
+              </span>
+            </p>
+          } @else {
+            <div class="mt-5 flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-[15px] font-semibold text-per-tinta">Alertas detectadas</h3>
+              @if (resultado.alertasOmitidas > 0) {
+                <p class="text-xs text-per-tenue">
+                  Incluye {{ resultado.alertasOmitidas }}
+                  {{ resultado.alertasOmitidas === 1 ? 'condición que ya tenía' : 'condiciones que ya tenían' }}
+                  una alerta abierta.
+                </p>
+              }
+            </div>
+
+            <ul class="mt-2 divide-y divide-per-linea">
+              @for (alerta of resultado.alertas; track alerta.id) {
+                <li class="relative py-4 pl-5">
+                  <span
+                    class="absolute bottom-4 left-0 top-4 w-1 rounded-full"
+                    [class]="barra(alerta.gravedad)"
+                    aria-hidden="true"
+                  ></span>
+
+                  <div class="flex flex-wrap items-center gap-2">
+                    <app-estado-etiqueta tipo="gravedad" [valor]="alerta.gravedad" />
+                    <app-estado-etiqueta tipo="alerta" [valor]="alerta.estado" />
+                    <span class="text-xs text-per-tenue">{{ alerta.tipo }}</span>
+                  </div>
+
+                  <div class="mt-1.5 flex flex-wrap items-baseline gap-x-2">
+                    <h4 class="text-[15px] font-semibold text-per-tinta">{{ alerta.animalNombre }}</h4>
+                    <span class="text-xs text-per-tenue">{{ alerta.especieNombreComun }}</span>
+                  </div>
+
+                  <p class="mt-1 max-w-2xl text-sm leading-relaxed text-per-suave">
+                    {{ alerta.mensaje }}
+                  </p>
+
+                  <a
+                    [routerLink]="['/animales', alerta.animalId]"
+                    class="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-per-acento underline-offset-4 hover:underline"
+                  >
+                    Abrir ficha
+                    <app-icono nombre="flecha-derecha" clase="size-4" />
+                  </a>
+                </li>
+              }
+            </ul>
+          }
+        }
+      </div>
+    </section>
+  }
 
   <section class="mt-8" aria-labelledby="titulo-censo">
     <h2 id="titulo-censo" class="sr-only">Resumen del censo</h2>

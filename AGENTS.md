@@ -70,7 +70,7 @@ Reparto de agentes:
 
 Cada subagente recibe un encargo autocontenido y devuelve un informe corto. Si hay un cambio de OpenSpec activo, es la fuente de verdad: si el codigo la contradice, se actualiza la especificacion primero.
 
-IA simulada: solo se construye dentro del cambio `ia-simulada` (rama `feat/ia-simulada`). Son reglas locales que marcan `Origen = "IA simulada"`; la web no llama a ningun modelo externo ni hay asistentes conversacionales.
+IA simulada: solo se construye dentro del cambio `ia-simulada` (rama `feat/ia-simulada`). `POST /api/alertas/analizar` aplica reglas locales deterministas de estado, peso, consumo, temperatura y tratamiento, y crea alertas con `Origen = "IA simulada"` sin duplicar las que ya estan abiertas del mismo animal y tipo. `POST /api/dietas/generar` propone una dieta segun `TipoDieta` y `Grupo` con raciones calculadas por peso; toda propuesta nace en estado `Propuesta`, con `Origen = "IA simulada"` y `ValidadaPor = null`, y nunca se valida ni se aplica automaticamente. La web no llama a ningun modelo externo ni hay asistentes conversacionales.
 
 Skills propias: `zoo-dominio`, `zoo-orquestador-modelos`, `zoo-despliegue`. Externas: `angular-developer`, `dotnet-webapi`, `optimizing-ef-core-queries`, `frontend-design`. Si una no esta disponible, usa Context7.
 
