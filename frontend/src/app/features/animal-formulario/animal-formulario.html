@@ -54,7 +54,7 @@
         </div>
         <button
           type="button"
-          class="inline-flex size-7 shrink-0 items-center justify-center rounded-full text-arcilla-700 transition-colors hover:bg-arcilla-100"
+          class="-m-2 inline-flex size-11 shrink-0 items-center justify-center rounded-full text-arcilla-700 transition-colors hover:bg-arcilla-100 motion-reduce:transition-none"
           aria-label="Cerrar aviso de error"
           (click)="cerrarMensaje()"
         >
@@ -63,10 +63,10 @@
       </div>
     }
 
-    <div class="rounded-xl border border-bosque-200 bg-arena-50 p-4 sm:p-6">
+    <div class="rounded-xl border border-per-borde bg-per-tarjeta p-4 sm:p-6">
       <fieldset class="min-w-0 border-0 p-0">
         <legend class="seccion-titulo">Datos del animal</legend>
-        <p class="mt-1 text-sm leading-relaxed text-bosque-600">
+        <p class="mt-1 text-sm leading-relaxed text-per-suave">
           Todos los campos son obligatorios salvo los indicados como (opcional).
         </p>
 
@@ -96,17 +96,17 @@
           @if (esEdicion()) {
             <div>
               <p class="dato-etiqueta">Especie</p>
-              <div class="mt-1 rounded-md border border-bosque-200 bg-bosque-50 px-3.5 py-2.5">
+              <div class="mt-1 rounded-md border border-per-borde bg-per-fondo px-3.5 py-2.5">
                 @if (ficha.hasValue()) {
-                  <p class="text-sm font-medium text-bosque-900">
+                  <p class="text-sm font-medium text-per-tinta">
                     {{ ficha.value()!.especie.nombreComun }}
                   </p>
-                  <p class="text-xs italic text-bosque-600">
+                  <p class="text-xs italic text-per-suave">
                     {{ ficha.value()!.especie.nombreCientifico }}
                   </p>
                 }
               </div>
-              <p class="mt-1.5 text-xs text-bosque-600">
+              <p class="mt-1.5 text-xs text-per-suave">
                 La especie no se puede cambiar después del alta.
               </p>
             </div>
@@ -134,7 +134,7 @@
               </select>
 
               @if (especies.isLoading()) {
-                <p [id]="ids.especieId + '-ayuda'" class="mt-1.5 text-xs text-bosque-600" role="status">
+                <p [id]="ids.especieId + '-ayuda'" class="mt-1.5 text-xs text-per-suave" role="status">
                   Cargando especies…
                 </p>
               } @else if (especies.error()) {
@@ -149,11 +149,11 @@
                   </button>
                 </p>
               } @else if (especies.hasValue() && catalogo().length === 0) {
-                <p [id]="ids.especieId + '-ayuda'" class="mt-1.5 text-xs text-bosque-600">
+                <p [id]="ids.especieId + '-ayuda'" class="mt-1.5 text-xs text-per-suave">
                   No hay especies disponibles en el catálogo.
                 </p>
               } @else {
-                <p [id]="ids.especieId + '-ayuda'" class="mt-1.5 text-xs text-bosque-600">
+                <p [id]="ids.especieId + '-ayuda'" class="mt-1.5 text-xs text-per-suave">
                   Elige la especie a la que pertenece el animal.
                 </p>
               }
@@ -205,7 +205,7 @@
               [attr.aria-describedby]="descritoPor('fechaNacimiento', ids.fechaNacimiento + '-ayuda')"
               [class.border-arcilla-400]="hayError('fechaNacimiento')"
             />
-            <p [id]="ids.fechaNacimiento + '-ayuda'" class="mt-1 text-xs text-bosque-600">
+            <p [id]="ids.fechaNacimiento + '-ayuda'" class="mt-1 text-xs text-per-suave">
               No puede ser una fecha futura.
             </p>
             @if (mensajeCampo('fechaNacimiento'); as error) {
@@ -235,7 +235,7 @@
                 [class.border-arcilla-400]="hayError('pesoKg')"
               />
               <span
-                class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-bosque-600"
+                class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-per-suave"
                 aria-hidden="true"
               >
                 kg
@@ -274,10 +274,10 @@
             <div>
               <p class="dato-etiqueta">Estado</p>
               <div
-                class="mt-1 flex flex-wrap items-center gap-2 rounded-md border border-bosque-200 bg-bosque-50 px-3.5 py-2.5"
+                class="mt-1 flex flex-wrap items-center gap-2 rounded-md border border-per-borde bg-per-fondo px-3.5 py-2.5"
               >
                 <app-estado-etiqueta valor="EnTratamiento" />
-                <span class="text-xs text-bosque-600">Derivado de un tratamiento activo.</span>
+                <span class="text-xs text-per-suave">Derivado de un tratamiento activo.</span>
               </div>
             </div>
           } @else {
@@ -307,7 +307,7 @@
           }
 
           <div class="sm:col-span-2">
-            <label [for]="ids.fotoUrl" class="dato-etiqueta">Fotografía <span class="font-normal text-bosque-500">(opcional)</span></label>
+            <label [for]="ids.fotoUrl" class="dato-etiqueta">Fotografía <span class="font-normal text-per-suave">(opcional)</span></label>
             <input
               [id]="ids.fotoUrl"
               type="url"
@@ -319,7 +319,7 @@
               [attr.aria-describedby]="descritoPor('fotoUrl', ids.fotoUrl + '-ayuda')"
               [class.border-arcilla-400]="hayError('fotoUrl')"
             />
-            <p [id]="ids.fotoUrl + '-ayuda'" class="mt-1 text-xs text-bosque-600">
+            <p [id]="ids.fotoUrl + '-ayuda'" class="mt-1 text-xs text-per-suave">
               URL completa de una imagen. Si se deja vacía, la ficha mostrará la inicial del animal.
             </p>
             @if (mensajeCampo('fotoUrl'); as error) {
@@ -332,7 +332,7 @@
       </fieldset>
 
       <div
-        class="mt-6 flex flex-col-reverse gap-3 border-t border-bosque-200 pt-5 sm:flex-row sm:items-center sm:justify-end"
+        class="mt-6 flex flex-col-reverse gap-3 border-t border-per-borde pt-5 sm:flex-row sm:items-center sm:justify-end"
       >
         <a [routerLink]="rutaCancelar()" class="boton-secundario">Cancelar</a>
         <button

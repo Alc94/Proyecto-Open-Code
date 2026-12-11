@@ -51,6 +51,7 @@ Seguridad:
 - **No puede existir ningun endpoint DELETE de animales.**
 - Las rutas de escritura exigen JWT valido; la zona publica sigue abierta.
 - Contrasenas siempre con hash, nunca en texto plano. Solo modelos de IA gratuitos.
+- Ningun agente ejecuta SQL de escritura (INSERT, UPDATE, DELETE, DROP, TRUNCATE) por terminal ni por scripts. La base de datos solo cambia mediante los endpoints de la API y las migraciones de EF Core. Si una prueba crea datos, se dejan en la base con valores creibles y se informa en el informe.
 
 Diseno:
 - Interfaz en espanol, colorida e interactiva, con Tailwind. Misma identidad visual en toda la app.

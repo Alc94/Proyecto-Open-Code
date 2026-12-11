@@ -1,29 +1,29 @@
 <div class="pagina">
-  <nav aria-label="Migas de pan" class="text-sm text-bosque-600">
+  <nav aria-label="Migas de pan" class="text-sm text-per-tenue">
     <ol class="flex flex-wrap items-center gap-2">
       <li>
-        <a routerLink="/animales" class="font-medium transition-colors hover:text-bosque-900">
+        <a routerLink="/animales" class="font-medium transition-colors hover:text-per-tinta motion-reduce:transition-none">
           Animales
         </a>
       </li>
-      <li aria-hidden="true" class="text-bosque-400">/</li>
+      <li aria-hidden="true" class="text-per-control">/</li>
       @if (animalId()) {
         <li>
           <a
             [routerLink]="['/animales', animalId()]"
-            class="font-medium transition-colors hover:text-bosque-900"
+            class="font-medium transition-colors hover:text-per-tinta motion-reduce:transition-none"
           >
             Ficha
           </a>
         </li>
-        <li aria-hidden="true" class="text-bosque-400">/</li>
+        <li aria-hidden="true" class="text-per-control">/</li>
       }
-      <li aria-current="page" class="font-medium text-bosque-900">Editar</li>
+      <li aria-current="page" class="font-medium text-per-tinta">Editar</li>
     </ol>
   </nav>
 
   <header class="mt-4">
-    <p class="text-sm font-medium text-bosque-600">Censo del zoo</p>
+    <p class="text-[13px] text-per-tenue">Censo del zoo</p>
     <h1 class="titulo-pagina mt-1">Editar animal</h1>
     <p class="subtitulo-pagina">
       Actualiza los datos del ejemplar. La especie se mantiene desde el alta y el estado

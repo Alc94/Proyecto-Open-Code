@@ -4,7 +4,7 @@ import { Component, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ZooApi } from '../../core/api/zoo-api';
 import { aviso } from '../../core/aviso';
-import { esNoEncontrado, etiqueta, inicial, textoError } from '../../core/formato';
+import { barraGravedad, esNoEncontrado, etiqueta, inicial, textoError } from '../../core/formato';
 import {
   AnimalDetalle as FichaAnimal,
   HistorialAnimal,
@@ -93,4 +93,5 @@ export class AnimalDetalle {
 
   protected readonly etiqueta = etiqueta;
   protected readonly inicial = inicial;
+  protected readonly barra = barraGravedad;
 }

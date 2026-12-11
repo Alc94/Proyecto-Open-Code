@@ -1,5 +1,15 @@
 import { HttpErrorResponse, httpResource } from '@angular/common/http';
-import { Component, DestroyRef, computed, effect, inject, input, signal } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  Injector,
+  afterNextRender,
+  computed,
+  effect,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   AbstractControl,
@@ -107,6 +117,7 @@ export class AnimalFormulario {
   private readonly animalesApi = inject(AnimalesApi);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly injector = inject(Injector);
 
   readonly modo = input<ModoFormulario>('alta');
   readonly animalId = input<number | null>(null);
@@ -474,10 +485,16 @@ export class AnimalFormulario {
       }
 
       const elemento = document.getElementById(this.ids[campo]);
-      if (elemento) {
-        elemento.focus();
-        return;
+      if (!elemento) {
+        continue;
       }
+
+      const id = elemento.id;
+      afterNextRender(
+        { write: () => document.getElementById(id)?.focus() },
+        { injector: this.injector },
+      );
+      return;
     }
   }
 }

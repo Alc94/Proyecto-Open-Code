@@ -1,57 +1,60 @@
 <a
   href="#contenido"
-  class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-bosque-900 focus:shadow-lg"
+  class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-per-tarjeta focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-per-tinta focus:shadow-lg"
 >
   Saltar al contenido
 </a>
 
-<div class="min-h-dvh lg:grid lg:grid-cols-[260px_minmax(0,1fr)]">
-  <aside class="sticky top-0 hidden h-dvh flex-col border-r border-bosque-800/70 bg-bosque-950 px-5 py-7 text-bosque-100 lg:flex">
-    <a routerLink="/panel" class="flex items-center gap-3">
-      <span class="grid size-10 place-items-center rounded-full border border-bosque-600/70 bg-bosque-900 text-ambar-400">
-        <app-icono nombre="animales" clase="size-5" />
-      </span>
-      <span class="font-display text-2xl font-semibold tracking-tight text-white">Zoo-Logic</span>
+<div class="min-h-dvh bg-per-fondo font-personal text-per-tinta lg:grid lg:grid-cols-[224px_minmax(0,1fr)]">
+  <aside class="sticky top-0 hidden h-dvh flex-col bg-per-menu px-3.5 py-6 lg:flex">
+    <a
+      routerLink="/panel"
+      class="mx-3 mb-6 self-start rounded-md text-[22px] font-bold leading-none text-white focus-visible:outline-pub-cielo"
+    >
+      Zoo-Logic
     </a>
-    <p class="mt-2 pl-[52px] text-xs leading-relaxed text-bosque-400">Cuidado animal, cada día</p>
 
-    <nav class="mt-10 flex flex-col gap-1" aria-label="Principal">
+    <nav class="flex flex-col gap-1" aria-label="Principal">
       @for (enlace of enlaces; track enlace.ruta) {
         <a
           [routerLink]="enlace.ruta"
-          routerLinkActive="bg-bosque-800 text-white"
+          routerLinkActive="bg-per-menu-activo font-semibold text-white"
           [routerLinkActiveOptions]="{ exact: esExacto(enlace.ruta) }"
           #rla="routerLinkActive"
           [attr.aria-current]="rla.isActive ? 'page' : null"
-          class="group flex items-center gap-3 rounded-md px-3 py-2.5 text-sm text-bosque-200 transition-colors hover:bg-bosque-900 hover:text-white"
+          class="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-per-menu-texto transition-colors hover:bg-per-menu-hover hover:text-white focus-visible:outline-pub-cielo"
         >
-          <app-icono [nombre]="enlace.icono" clase="size-5 text-bosque-400 group-hover:text-ambar-400" />
+          <app-icono [nombre]="enlace.icono" clase="size-5" />
           {{ enlace.texto }}
         </a>
       }
     </nav>
 
-    <div class="mt-auto rounded-lg border border-bosque-800 bg-bosque-900/60 p-4">
-      <p class="text-xs leading-relaxed text-bosque-300">
-        Datos de demostración. Las alertas y las dietas son ficticias y no sustituyen la valoración veterinaria.
+    <div class="mt-auto flex flex-col gap-1">
+      <p class="px-3 py-2 text-xs leading-relaxed text-per-menu-tenue">
+        Datos de demostración. Las alertas y las dietas son ficticias y no sustituyen la valoración
+        veterinaria.
       </p>
+      <a
+        routerLink="/"
+        class="inline-flex min-h-11 items-center rounded-lg px-3 text-[13px] text-per-menu-tenue transition-colors hover:text-white focus-visible:outline-pub-cielo"
+      >
+        Ver web pública
+      </a>
     </div>
   </aside>
 
   <div class="flex min-w-0 flex-col">
-    <header class="sticky top-0 z-30 border-b border-bosque-800 bg-bosque-950 px-4 py-3 text-white lg:hidden">
+    <header class="sticky top-0 z-30 border-b border-per-borde bg-per-tarjeta px-4 py-3 lg:hidden">
       <div class="flex items-center justify-between gap-4">
-        <a routerLink="/panel" class="flex items-center gap-2.5">
-          <span class="grid size-8 place-items-center rounded-full border border-bosque-600 bg-bosque-900 text-ambar-400">
-            <app-icono nombre="animales" clase="size-4" />
-          </span>
-          <span class="font-display text-xl font-semibold tracking-tight">Zoo-Logic</span>
+        <a routerLink="/panel" class="flex min-h-11 items-center text-xl font-bold tracking-tight text-per-tinta">
+          Zoo-Logic
         </a>
-        <span class="text-[11px] text-bosque-300">Datos ficticios</span>
+        <span class="text-[11px] text-per-tenue">Datos ficticios</span>
       </div>
     </header>
 
-    <main id="contenido" class="flex-1 px-4 pb-28 pt-6 sm:px-6 lg:px-10 lg:pb-12 lg:pt-10">
+    <main id="contenido" tabindex="-1" class="flex-1 px-4 pb-28 pt-6 sm:px-6 lg:px-8 lg:pb-12 lg:pt-8">
       <div class="mx-auto w-full max-w-6xl">
         <router-outlet />
       </div>
@@ -59,18 +62,18 @@
   </div>
 
   <nav
-    class="fixed inset-x-0 bottom-0 z-40 border-t border-bosque-800 bg-bosque-950 pb-[env(safe-area-inset-bottom)] lg:hidden"
+    class="fixed inset-x-0 bottom-0 z-40 border-t border-per-borde bg-per-tarjeta pb-[env(safe-area-inset-bottom)] lg:hidden"
     aria-label="Principal"
   >
     <div class="grid grid-cols-4">
       @for (enlace of enlaces; track enlace.ruta) {
         <a
           [routerLink]="enlace.ruta"
-          routerLinkActive="text-ambar-400"
+          routerLinkActive="font-semibold text-per-acento"
           [routerLinkActiveOptions]="{ exact: esExacto(enlace.ruta) }"
           #rlaMovil="routerLinkActive"
           [attr.aria-current]="rlaMovil.isActive ? 'page' : null"
-          class="flex flex-col items-center gap-1 px-2 py-2.5 text-[11px] font-medium text-bosque-300 transition-colors hover:text-white"
+          class="flex min-h-14 flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] font-medium text-per-tenue transition-colors hover:text-per-tinta"
         >
           <app-icono [nombre]="enlace.icono" clase="size-5" />
           {{ enlace.texto }}
